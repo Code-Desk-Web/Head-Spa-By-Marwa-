@@ -1,0 +1,6 @@
+{
+  "name": "Head Spa by Marwa",
+  "description": "A serene, luxury Japanese head spa sanctuary specializing in holistic scalp detox, therapeutic acupressure massage, warm water halo therapy, and hair revitalization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

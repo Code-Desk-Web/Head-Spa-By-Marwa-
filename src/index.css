@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #1E1E20;
+  --color-charcoal-deep: #171719;
+  --color-charcoal-soft: #262629;
+  --color-rosegold: #D4A387;
+  --color-rosegold-light: #E8C5B0;
+  --color-rosegold-deep: #A97B60;
+  --color-olive: #3D4A3A;
+  --color-olive-deep: #293227;
+  --color-olive-dark: #1F261E;
+  --color-sage: #8F9E8B;
+  --color-cream: #F9F7F4;
+  --color-cream-muted: #D8D2C8;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #1E1E20;
+    color: #F9F7F4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #1E1E20;
+    color: #F9F7F4;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Rose-gold metallic ring gradient */
+.rosegold-ring {
+  background: linear-gradient(
+    135deg,
+    #f0d5c3 0%,
+    #d4a387 30%,
+    #8e644b 58%,
+    #e5be9e 82%,
+    #b68568 100%
+  );
+}
+
+.rosegold-text-gradient {
+  background: linear-gradient(
+    135deg,
+    #f2dccb 0%,
+    #d4a387 45%,
+    #e7c3ad 75%,
+    #ba8b6e 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Slow ambient cinematic drift for the hero backdrop */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(-1.4%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-hero-drift {
+  animation: heroKenBurns 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Calm scroll cue pulse */
+@keyframes scrollLineFlow {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLineFlow 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-drift,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+
+  .reveal-transition {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
