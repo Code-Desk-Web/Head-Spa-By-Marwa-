@@ -201,6 +201,16 @@ export function FooterSection() {
             {/* Social Media Links: Instagram & Facebook */}
             <div className="mt-7 flex items-center gap-3.5">
               <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t.footer.whatsappButton}
+                title={t.footer.whatsappButton}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D4A387]/40 bg-[#232821]/70 text-[#E8C5B0] transition-all duration-300 hover:border-[#E8C5B0] hover:bg-[#3D4A3A]/75 hover:text-[#F9F7F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C5B0]"
+              >
+                <WhatsAppIcon className="h-[18px] w-[18px]" />
+              </a>
+              <a
                 href={CONTACT_INFO.instagramHref}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -222,20 +232,7 @@ export function FooterSection() {
           </div>
         </div>
 
-        {/* WhatsApp booking button */}
-        <div className="mt-16 flex justify-center">
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex min-h-[50px] items-center gap-3 rounded-full border border-[#D4A387]/60 bg-gradient-to-r from-[#3D4A3A]/85 via-[#2F3B2D]/90 to-[#3D4A3A]/85 px-8 py-3 text-[13px] font-medium tracking-[0.18em] text-[#F9F7F4] uppercase whitespace-nowrap shadow-[0_12px_32px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-[#E8C5B0] hover:shadow-[0_12px_36px_rgba(212,163,135,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C5B0]"
-          >
-            <WhatsAppIcon className="h-5 w-5 text-[#E8C5B0] transition-transform duration-300 group-hover:scale-110" />
-            <span>{t.footer.whatsappButton}</span>
-          </a>
-        </div>
-
-        <HairlineDivider className="mt-12 mb-7 opacity-65" />
+        <HairlineDivider className="mt-16 mb-7 opacity-65" />
 
         <div className="flex flex-col items-center justify-between gap-3 text-center text-[11.5px] font-light tracking-[0.06em] text-[#D8D2C8]/60 sm:flex-row sm:text-start">
           <p>
