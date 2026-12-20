@@ -334,7 +334,8 @@ export function ServicesJourney() {
         {/* Section Header */}
         <div className="mx-auto mb-14 max-w-2xl text-center sm:mb-20 lg:mb-24">
           <p className="mb-3 text-[10px] font-medium tracking-[0.26em] text-[#D4A387] uppercase sm:mb-4 sm:text-xs">
-            {t.benefitsSection.eyebrow}
+            {t.benefitsSection.eyebrow}{' '}
+            <span lang="en" className="en-sans tracking-[0.26em]">Head Spa</span>
           </p>
           <h2
             id="benefits-heading"

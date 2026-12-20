@@ -99,9 +99,11 @@ export function FooterSection() {
 
             <h2
               id="contact-heading"
-              className="mt-6 font-serif text-[28px] leading-tight font-normal text-[#F9F7F4]"
+              lang="en"
+              dir="ltr"
+              className="en-serif mt-6 font-serif text-[28px] leading-tight font-normal text-[#F9F7F4]"
             >
-              {t.footer.brandStart} <span className="italic text-[#E8C5B0]">{t.footer.brandAccent}</span>
+              Head Spa <span className="italic text-[#E8C5B0]">by Marwa</span>
             </h2>
 
             <p className="mt-3 max-w-sm text-[14px] leading-[1.85] font-light text-[#D8D2C8]/80">
@@ -215,7 +217,11 @@ export function FooterSection() {
         <HairlineDivider className="mt-16 mb-7 opacity-65" />
 
         <div className="flex flex-col items-center justify-between gap-3 text-center text-[11.5px] font-light tracking-[0.06em] text-[#D8D2C8]/60 sm:flex-row sm:text-start">
-          <p>© {new Date().getFullYear()} {t.footer.rights}</p>
+          <p>
+            © {new Date().getFullYear()}{' '}
+            <span lang="en" dir="ltr" className="en-sans">Head Spa by Marwa.</span>{' '}
+            {t.footer.rights}
+          </p>
           <p className="text-[#8F9E8B]/80">
             {t.footer.tagline}
           </p>

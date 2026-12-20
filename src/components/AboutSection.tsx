@@ -61,8 +61,8 @@ export function AboutSection() {
             <div className="space-y-2.5 text-[10.5px] leading-[1.58] font-light text-[#F9F7F4]/82 sm:space-y-4 sm:text-[13px] sm:leading-[1.78] lg:space-y-5 lg:text-[15px] lg:leading-[1.85]">
               <p>
                 {t.about.p1Start}{' '}
-                <span className="font-normal text-[#E8C5B0]">
-                  {t.about.brand}
+                <span lang="en" className="en-sans font-normal text-[#E8C5B0]">
+                  Head Spa by Marwa
                 </span>{' '}
                 {t.about.p1End}
               </p>

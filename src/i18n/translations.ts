@@ -3,6 +3,8 @@
 //  To change any sentence, edit it here in both languages.
 //  Keep the quotes ' ' around each sentence. If a sentence
 //  contains an apostrophe (Marwa's) write it as Marwa\'s.
+//  The brand name "Head Spa by Marwa" is written directly in the
+//  components so it keeps its English style in both languages.
 // ============================================================
 
 export type Lang = 'en' | 'ar';
@@ -28,12 +30,10 @@ const en = {
   } as Record<string, string>,
 
   hero: {
-    eyebrow: 'Head Spa by Marwa',
     titleStart: 'A Sanctuary of',
     titleAccent: 'Quiet Renewal',
     text: 'Surrender to the art of Japanese head spa therapy. Warm mineral water cascades, slow acupressure touch, and pure botanical care crafted to restore your scalp, hair, and inner stillness.',
     button: 'Learn More',
-    scroll: 'Scroll',
   },
 
   about: {
@@ -41,13 +41,12 @@ const en = {
     titleStart: 'Holistic Scalp Care,',
     titleAccent: 'Guided by Calm',
     p1Start: 'Founded with a quiet devotion to restorative wellness,',
-    brand: 'Head Spa by Marwa',
     p1End: 'is a serene escape inspired by traditional Japanese head spa ceremonies. We believe radiant, resilient hair begins beneath the surface—with a balanced scalp and a rested nervous system.',
     p2: 'Every appointment unfolds at an unhurried pace inside a softly lit private sanctuary. Blending gentle scalp diagnostics, rhythmic acupressure, warm cascading water therapy, and pure botanical infusions, each ritual releases tension from temple to soul while nourishing every strand from root to tip.',
   },
 
   benefitsSection: {
-    eyebrow: 'Why Head Spa',
+    eyebrow: 'Why',
     titleStart: 'Six Transformative',
     titleAccent: 'Benefits of Head Spa',
     intro: 'More than a moment of pampering, holistic head spa care restores the living balance of your scalp, strengthens every strand, and calms both body and mind.',
@@ -134,8 +133,6 @@ const en = {
   } as Record<string, BenefitText>,
 
   footer: {
-    brandStart: 'Head Spa',
-    brandAccent: 'by Marwa',
     thanks: 'Thank you for stepping into our sanctuary. We look forward to welcoming you for an unhurried ritual of deep scalp restoration and quiet serenity.',
     explore: 'Explore',
     contact: 'Contact Us',
@@ -144,7 +141,7 @@ const en = {
     location: 'New Cairo, Fifth Settlement — Private Sanctuary Suite',
     hoursPrimary: 'Tuesday – Sunday: 10:00 AM – 9:00 PM',
     hoursSecondary: 'Monday: By Private Appointment',
-    rights: 'Head Spa by Marwa. All rights reserved.',
+    rights: 'All rights reserved.',
     tagline: 'Holistic Japanese Head Spa & Scalp Sanctuary',
   },
 };
@@ -152,7 +149,7 @@ const en = {
 export type Dictionary = typeof en;
 
 const ar: Dictionary = {
-  pageTitle: 'هيد سبا باي مروة — سبا الرأس الياباني والعناية الشاملة بفروة الرأس',
+  pageTitle: 'Head Spa by Marwa — سبا الرأس الياباني والعناية الشاملة بفروة الرأس',
   switchTo: 'EN',
   switchLabel: 'Switch to English',
 
@@ -164,12 +161,10 @@ const ar: Dictionary = {
   },
 
   hero: {
-    eyebrow: 'هيد سبا باي مروة',
     titleStart: 'ملاذٌ',
     titleAccent: 'للتجدد والهدوء',
     text: 'استسلمي لفن سبا الرأس الياباني: شلالات من الماء الدافئ، ولمسات ضغط هادئة، وعناية نباتية نقية تعيد لفروة رأسك وشعرك صفاءهما، ولنفسك سكينتها.',
     button: 'اكتشفي المزيد',
-    scroll: 'مرّري',
   },
 
   about: {
@@ -177,13 +172,12 @@ const ar: Dictionary = {
     titleStart: 'عناية شاملة بفروة الرأس،',
     titleAccent: 'يقودها الهدوء',
     p1Start: 'انطلاقاً من شغف هادئ بالعافية والاسترخاء، يقدّم',
-    brand: 'هيد سبا باي مروة',
     p1End: 'ملاذاً هادئاً مستوحى من طقوس سبا الرأس اليابانية التقليدية. نؤمن أن الشعر المشرق القوي يبدأ من الجذور، من فروة رأس متوازنة وأعصاب مرتاحة.',
     p2: 'كل جلسة تمضي على مهل في مكان خاص بإضاءة ناعمة. نجمع بين فحص لطيف لفروة الرأس، وتدليك بالضغط الإيقاعي، وعلاج بالماء الدافئ المتدفق، وزيوت نباتية نقية، لتتخلصي من التوتر وتتغذى كل شعرة من الجذور حتى الأطراف.',
   },
 
   benefitsSection: {
-    eyebrow: 'لماذا هيد سبا',
+    eyebrow: 'لماذا',
     titleStart: 'ست فوائد',
     titleAccent: 'تصنع الفرق',
     intro: 'أكثر من مجرد لحظة دلال؛ العناية الشاملة بفروة الرأس تعيد لها توازنها الطبيعي، وتقوي كل شعرة، وتمنح الجسد والعقل هدوءاً عميقاً.',
@@ -200,7 +194,7 @@ const ar: Dictionary = {
       title: 'تنظيف عميق لفروة الرأس',
       subtitle: 'أساس نقي يتنفس لشعر أكثر صحة.',
       description:
-        'بقايا منتجات التصفيف والأملاح والدهون الزائدة تتراكم يومياً حول بصيلات الشعر. بتقشير نباتي لطيف وزيوت منقية، ينظف الهيد سبا سطح فروة الرأس بعمق لتبقى البصيلات نظيفة ومتوازنة.',
+        'بقايا منتجات التصفيف والأملاح والدهون الزائدة تتراكم يومياً حول بصيلات الشعر. بتقشير نباتي لطيف وزيوت منقية، ينظف Head Spa سطح فروة الرأس بعمق لتبقى البصيلات نظيفة ومتوازنة.',
       highlights: [
         'يزيل التراكمات والملوثات وبقايا المنتجات العنيدة',
         'يوازن إفراز الدهون لانتعاش يدوم أطول',
@@ -270,17 +264,15 @@ const ar: Dictionary = {
   },
 
   footer: {
-    brandStart: 'هيد سبا',
-    brandAccent: 'باي مروة',
     thanks: 'شكراً لزيارتك ملاذنا. نتطلع لاستقبالك في جلسة هادئة لاستعادة صحة فروة رأسك وصفائك.',
     explore: 'تصفحي',
     contact: 'تواصلي معنا',
     whatsapp: 'راسلينا على واتساب',
-    whatsappMessage: 'مرحباً هيد سبا باي مروة، أود حجز جلسة.',
+    whatsappMessage: 'مرحباً Head Spa by Marwa، أود حجز جلسة.',
     location: 'القاهرة الجديدة، التجمع الخامس — جناح خاص',
     hoursPrimary: 'الثلاثاء – الأحد: 10 صباحاً – 9 مساءً',
     hoursSecondary: 'الاثنين: بموعد مسبق فقط',
-    rights: 'هيد سبا باي مروة. جميع الحقوق محفوظة.',
+    rights: 'جميع الحقوق محفوظة.',
     tagline: 'سبا الرأس الياباني والعناية الشاملة بفروة الرأس',
   },
 };

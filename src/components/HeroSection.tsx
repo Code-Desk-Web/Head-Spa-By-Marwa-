@@ -195,8 +195,8 @@ export function HeroSection() {
 
       {/* Centered Hero Copy */}
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-6 pt-24 pb-20 text-center sm:px-10">
-        <p className="mb-5 text-[11px] font-medium tracking-[0.28em] text-[#E8C5B0]/90 uppercase sm:text-xs">
-          {t.hero.eyebrow}
+        <p lang="en" dir="ltr" className="en-sans mb-5 text-[11px] font-medium tracking-[0.28em] text-[#E8C5B0]/90 uppercase sm:text-xs">
+          Head Spa by Marwa
         </p>
 
         <h1 className="font-serif text-[clamp(2.6rem,5.4vw,4.75rem)] leading-[1.08] font-normal tracking-[0.015em] text-[#F9F7F4] drop-shadow-[0_6px_28px_rgba(0,0,0,0.55)]">
@@ -237,7 +237,7 @@ export function HeroSection() {
         aria-label="Scroll to About Us"
         className="group absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[#E8C5B0]/75 transition-colors hover:text-[#E8C5B0] focus-visible:outline-none cursor-pointer"
       >
-        <span className="text-[10px] tracking-[0.26em] uppercase">{t.hero.scroll}</span>
+        <span lang="en" className="en-sans text-[10px] tracking-[0.26em] uppercase">Scroll</span>
         <span className="relative h-10 w-px overflow-hidden bg-[#D4A387]/25">
           <span className="animate-scroll-line block h-full w-full bg-gradient-to-b from-transparent via-[#E8C5B0] to-transparent" />
         </span>
