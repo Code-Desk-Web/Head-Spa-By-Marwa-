@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ABOUT_MEDIA } from '../data/spaContent';
 import { HairlineDivider, OliveSprig } from './BotanicalMotifs';
 import { SafeImage } from './SafeImage';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -43,35 +45,29 @@ export function AboutSection() {
             }`}
           >
             <p className="mb-2 text-[9px] font-medium tracking-[0.22em] text-[#D4A387] uppercase sm:mb-4 sm:text-[11px] sm:tracking-[0.26em] lg:text-xs">
-              About Us
+              {t.about.eyebrow}
             </p>
 
             <h2
               id="about-heading"
               className="font-serif text-[clamp(1.22rem,3.8vw,3.35rem)] leading-[1.12] font-normal text-[#F9F7F4]"
             >
-              Holistic Scalp Care,{' '}
-              <span className="italic text-[#E8C5B0]">Guided by Calm</span>
+              {t.about.titleStart}{' '}
+              <span className="italic text-[#E8C5B0]">{t.about.titleAccent}</span>
             </h2>
 
             <HairlineDivider className="my-3 max-w-[96px] sm:my-6 sm:max-w-[160px] lg:my-7 lg:max-w-[200px]" />
 
             <div className="space-y-2.5 text-[10.5px] leading-[1.58] font-light text-[#F9F7F4]/82 sm:space-y-4 sm:text-[13px] sm:leading-[1.78] lg:space-y-5 lg:text-[15px] lg:leading-[1.85]">
               <p>
-                Founded with a quiet devotion to restorative wellness,{' '}
+                {t.about.p1Start}{' '}
                 <span className="font-normal text-[#E8C5B0]">
-                  Head Spa by Marwa
+                  {t.about.brand}
                 </span>{' '}
-                is a serene escape inspired by traditional Japanese head spa
-                ceremonies. We believe radiant, resilient hair begins beneath the
-                surface—with a balanced scalp and a rested nervous system.
+                {t.about.p1End}
               </p>
               <p>
-                Every appointment unfolds at an unhurried pace inside a softly lit
-                private sanctuary. Blending gentle scalp diagnostics, rhythmic
-                acupressure, warm cascading water therapy, and pure botanical
-                infusions, each ritual releases tension from temple to soul while
-                nourishing every strand from root to tip.
+                {t.about.p2}
               </p>
             </div>
           </div>

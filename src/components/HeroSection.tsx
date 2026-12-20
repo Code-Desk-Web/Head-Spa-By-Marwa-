@@ -3,6 +3,7 @@ import { ChevronDown, Pause, Play } from 'lucide-react';
 import { HERO_MEDIA } from '../data/spaContent';
 import { HairlineDivider } from './BotanicalMotifs';
 import { SafeImage } from './SafeImage';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface SteamParticle {
   x: number;
@@ -24,6 +25,7 @@ interface WaterDroplet {
 }
 
 export function HeroSection() {
+  const { t } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [motionPaused, setMotionPaused] = useState(false);
 
@@ -194,20 +196,18 @@ export function HeroSection() {
       {/* Centered Hero Copy */}
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-6 pt-24 pb-20 text-center sm:px-10">
         <p className="mb-5 text-[11px] font-medium tracking-[0.28em] text-[#E8C5B0]/90 uppercase sm:text-xs">
-          Head Spa by Marwa
+          {t.hero.eyebrow}
         </p>
 
         <h1 className="font-serif text-[clamp(2.6rem,5.4vw,4.75rem)] leading-[1.08] font-normal tracking-[0.015em] text-[#F9F7F4] drop-shadow-[0_6px_28px_rgba(0,0,0,0.55)]">
-          A Sanctuary of{' '}
-          <span className="italic text-[#E8C5B0]">Quiet Renewal</span>
+          {t.hero.titleStart}{' '}
+          <span className="italic text-[#E8C5B0]">{t.hero.titleAccent}</span>
         </h1>
 
         <HairlineDivider className="my-7 w-40 sm:w-52" />
 
         <p className="max-w-xl text-sm leading-[1.85] font-light tracking-[0.02em] text-[#F9F7F4]/88 sm:text-[16px]">
-          Surrender to the art of Japanese head spa therapy. Warm mineral water
-          cascades, slow acupressure touch, and pure botanical care crafted to
-          restore your scalp, hair, and inner stillness.
+          {t.hero.text}
         </p>
 
         <div className="mt-10 flex items-center justify-center">
@@ -220,7 +220,7 @@ export function HeroSection() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#D4A387]/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
             />
-            <span className="relative">Learn More</span>
+            <span className="relative">{t.hero.button}</span>
             <ChevronDown
               className="relative h-3.5 w-3.5 text-[#E8C5B0] transition-transform duration-300 group-hover:translate-y-0.5"
               strokeWidth={1.6}
@@ -237,7 +237,7 @@ export function HeroSection() {
         aria-label="Scroll to About Us"
         className="group absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[#E8C5B0]/75 transition-colors hover:text-[#E8C5B0] focus-visible:outline-none cursor-pointer"
       >
-        <span className="text-[10px] tracking-[0.26em] uppercase">Scroll</span>
+        <span className="text-[10px] tracking-[0.26em] uppercase">{t.hero.scroll}</span>
         <span className="relative h-10 w-px overflow-hidden bg-[#D4A387]/25">
           <span className="animate-scroll-line block h-full w-full bg-gradient-to-b from-transparent via-[#E8C5B0] to-transparent" />
         </span>
@@ -249,7 +249,7 @@ export function HeroSection() {
         onClick={() => setMotionPaused((prev) => !prev)}
         aria-label={motionPaused ? 'Resume ambient motion' : 'Pause ambient motion'}
         title={motionPaused ? 'Resume ambient motion' : 'Pause ambient motion'}
-        className="absolute right-5 bottom-6 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#D4A387]/25 bg-[#1E1E20]/55 text-[#E8C5B0]/80 backdrop-blur-sm transition-colors hover:border-[#D4A387]/65 hover:text-[#F9F7F4] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4A387] sm:right-8 cursor-pointer"
+        className="absolute end-5 bottom-6 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#D4A387]/25 bg-[#1E1E20]/55 text-[#E8C5B0]/80 backdrop-blur-sm transition-colors hover:border-[#D4A387]/65 hover:text-[#F9F7F4] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4A387] sm:end-8 cursor-pointer"
       >
         {motionPaused ? (
           <Play className="h-3.5 w-3.5 translate-x-[0.5px]" strokeWidth={1.6} />

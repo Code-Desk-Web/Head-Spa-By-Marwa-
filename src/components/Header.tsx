@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Languages, Menu, X } from 'lucide-react';
 import {
   ALL_NAV_ITEMS,
   LEFT_NAV_ITEMS,
@@ -7,11 +7,13 @@ import {
   RIGHT_NAV_ITEMS,
 } from '../data/spaContent';
 import { SafeImage } from './SafeImage';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t, toggleLang } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,7 +62,20 @@ export function Header() {
     }
   };
 
-  const renderLink = (item: { label: string; href: string; sectionId: string }) => {
+  const langButton = (extra = '') => (
+    <button
+      type="button"
+      onClick={toggleLang}
+      aria-label={t.switchLabel}
+      title={t.switchLabel}
+      className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#D4A387]/45 bg-[#1E1E20]/60 px-3.5 text-[13px] font-medium text-[#E8C5B0] transition-colors hover:border-[#E8C5B0] hover:bg-[#293227]/80 hover:text-[#F9F7F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A387] cursor-pointer ${extra}`}
+    >
+      <Languages className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+      <span lang={t.switchTo === 'EN' ? 'en' : 'ar'}>{t.switchTo}</span>
+    </button>
+  );
+
+  const renderLink = (item: { href: string; sectionId: string }) => {
     const isActive = activeSection === item.sectionId;
     return (
       <a
@@ -73,7 +88,7 @@ export function Header() {
             : 'text-[#F9F7F4]/85 hover:text-[#E8C5B0]'
         }`}
       >
-        {item.label}
+        {t.nav[item.sectionId]}
         <span
           className={`pointer-events-none absolute right-0 bottom-0 left-0 h-px bg-gradient-to-r from-transparent via-[#D4A387] to-transparent transition-all duration-300 ${
             isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-80'
@@ -96,7 +111,7 @@ export function Header() {
         {/* Left Desktop Links */}
         <nav
           aria-label="Primary Left Navigation"
-          className="hidden flex-1 items-center justify-end gap-10 pr-12 md:flex lg:gap-14 lg:pr-16"
+          className="hidden flex-1 items-center justify-end gap-10 pe-12 md:flex lg:gap-14 lg:pe-16"
         >
           {LEFT_NAV_ITEMS.map(renderLink)}
         </nav>
@@ -129,12 +144,15 @@ export function Header() {
         {/* Right Desktop Links */}
         <nav
           aria-label="Primary Right Navigation"
-          className="hidden flex-1 items-center justify-start gap-10 pl-12 md:flex lg:gap-14 lg:pl-16"
+          className="hidden flex-1 items-center justify-start gap-8 ps-12 md:flex lg:gap-14 lg:ps-16"
         >
           {RIGHT_NAV_ITEMS.map(renderLink)}
+          {langButton()}
         </nav>
 
-        {/* Mobile Menu Toggle */}
+        {/* Mobile: language switch + menu toggle */}
+        <div className="flex items-center gap-2 md:hidden">
+        {langButton()}
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -145,6 +163,7 @@ export function Header() {
         >
           {mobileMenuOpen ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
         </button>
+        </div>
       </div>
 
       {/* Mobile Dropdown Drawer */}
@@ -169,7 +188,7 @@ export function Header() {
                   isActive ? 'text-[#E8C5B0]' : 'text-[#F9F7F4]/85 hover:text-[#E8C5B0]'
                 }`}
               >
-                {item.label}
+                {t.nav[item.sectionId]}
               </a>
             );
           })}

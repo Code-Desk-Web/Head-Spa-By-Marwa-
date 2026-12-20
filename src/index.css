@@ -39,6 +39,24 @@
   }
 }
 
+/* ---------- Arabic (RTL) version ---------- */
+html[lang="ar"] {
+  --font-serif: "Amiri", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Tajawal", "Montserrat", system-ui, sans-serif;
+}
+
+/* Arabic letters must stay connected: no letter-spacing, no fake italics */
+html[lang="ar"] body * {
+  letter-spacing: 0 !important;
+  font-style: normal !important;
+}
+
+/* Arabic text reads better a little taller */
+html[lang="ar"] p,
+html[lang="ar"] li {
+  line-height: 1.9;
+}
+
 /* Rose-gold metallic ring gradient */
 .rosegold-ring {
   background: linear-gradient(

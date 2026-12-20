@@ -6,6 +6,7 @@ import {
 } from '../data/spaContent';
 import { HairlineDivider } from './BotanicalMotifs';
 import { SafeImage } from './SafeImage';
+import { useLanguage } from '../i18n/LanguageContext';
 
 function InstagramIcon({ className = '' }: { className?: string }) {
   return (
@@ -44,6 +45,8 @@ function FacebookIcon({ className = '' }: { className?: string }) {
 }
 
 export function FooterSection() {
+  const { t } = useLanguage();
+  const whatsappHref = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(t.footer.whatsappMessage)}`;
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     sectionId: string
@@ -76,7 +79,7 @@ export function FooterSection() {
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
         <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-10">
           {/* Brand Column: Circular Logo + Welcoming Closing Line */}
-          <div className="flex flex-col items-center text-center md:col-span-5 md:items-start md:text-left">
+          <div className="flex flex-col items-center text-center md:col-span-5 md:items-start md:text-start">
             <a
               href="#home"
               onClick={(e) => handleNavClick(e, 'home')}
@@ -98,20 +101,18 @@ export function FooterSection() {
               id="contact-heading"
               className="mt-6 font-serif text-[28px] leading-tight font-normal text-[#F9F7F4]"
             >
-              Head Spa <span className="italic text-[#E8C5B0]">by Marwa</span>
+              {t.footer.brandStart} <span className="italic text-[#E8C5B0]">{t.footer.brandAccent}</span>
             </h2>
 
             <p className="mt-3 max-w-sm text-[14px] leading-[1.85] font-light text-[#D8D2C8]/80">
-              Thank you for stepping into our sanctuary. We look forward to
-              welcoming you for an unhurried ritual of deep scalp restoration and
-              quiet serenity.
+              {t.footer.thanks}
             </p>
           </div>
 
           {/* Quick Navigation Summary */}
-          <div className="flex flex-col items-center text-center md:col-span-3 md:items-start md:text-left">
+          <div className="flex flex-col items-center text-center md:col-span-3 md:items-start md:text-start">
             <h3 className="mb-5 text-[11px] font-medium tracking-[0.24em] text-[#D4A387] uppercase">
-              Explore
+              {t.footer.explore}
             </h3>
             <ul className="space-y-3">
               {ALL_NAV_ITEMS.map((item) => (
@@ -121,7 +122,7 @@ export function FooterSection() {
                     onClick={(e) => handleNavClick(e, item.sectionId)}
                     className="inline-block py-0.5 text-[14px] font-light text-[#F9F7F4]/80 transition-colors duration-200 hover:text-[#E8C5B0] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4A387]"
                   >
-                    {item.label}
+                    {t.nav[item.sectionId]}
                   </a>
                 </li>
               ))}
@@ -129,9 +130,9 @@ export function FooterSection() {
           </div>
 
           {/* Contact Details & Social Icons */}
-          <div className="flex flex-col items-center text-center md:col-span-4 md:items-start md:text-left">
+          <div className="flex flex-col items-center text-center md:col-span-4 md:items-start md:text-start">
             <h3 className="mb-5 text-[11px] font-medium tracking-[0.24em] text-[#D4A387] uppercase">
-              Contact Us
+              {t.footer.contact}
             </h3>
 
             <ul className="space-y-4 text-[13.5px] font-light text-[#F9F7F4]/82">
@@ -144,18 +145,19 @@ export function FooterSection() {
                 <div className="flex flex-col items-center md:items-start">
                   <a
                     href={CONTACT_INFO.phoneHref}
+                    dir="ltr"
                     className="tabular-nums transition-colors hover:text-[#E8C5B0]"
                   >
                     {CONTACT_INFO.phoneDisplay}
                   </a>
                   <a
-                    href={CONTACT_INFO.whatsappHref}
+                    href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-1 inline-flex items-center gap-1.5 text-[12px] text-[#8F9E8B] transition-colors hover:text-[#E8C5B0]"
                   >
                     <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                    <span>Message on WhatsApp</span>
+                    <span>{t.footer.whatsapp}</span>
                   </a>
                 </div>
               </li>
@@ -167,7 +169,7 @@ export function FooterSection() {
                   aria-hidden="true"
                 />
                 <span className="max-w-[240px] leading-[1.6]">
-                  {CONTACT_INFO.locationLabel}
+                  {t.footer.location}
                 </span>
               </li>
 
@@ -178,9 +180,9 @@ export function FooterSection() {
                   aria-hidden="true"
                 />
                 <div className="space-y-0.5 leading-[1.6]">
-                  <p className="tabular-nums">{CONTACT_INFO.hoursPrimary}</p>
+                  <p className="tabular-nums">{t.footer.hoursPrimary}</p>
                   <p className="text-[12.5px] text-[#D8D2C8]/70">
-                    {CONTACT_INFO.hoursSecondary}
+                    {t.footer.hoursSecondary}
                   </p>
                 </div>
               </li>
@@ -212,10 +214,10 @@ export function FooterSection() {
 
         <HairlineDivider className="mt-16 mb-7 opacity-65" />
 
-        <div className="flex flex-col items-center justify-between gap-3 text-center text-[11.5px] font-light tracking-[0.06em] text-[#D8D2C8]/60 sm:flex-row sm:text-left">
-          <p>© {new Date().getFullYear()} Head Spa by Marwa. All rights reserved.</p>
+        <div className="flex flex-col items-center justify-between gap-3 text-center text-[11.5px] font-light tracking-[0.06em] text-[#D8D2C8]/60 sm:flex-row sm:text-start">
+          <p>© {new Date().getFullYear()} {t.footer.rights}</p>
           <p className="text-[#8F9E8B]/80">
-            Holistic Japanese Head Spa &amp; Scalp Sanctuary
+            {t.footer.tagline}
           </p>
         </div>
       </div>

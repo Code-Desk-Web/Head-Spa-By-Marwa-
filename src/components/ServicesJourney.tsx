@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { HEAD_SPA_BENEFITS, HeadSpaBenefit } from '../data/spaContent';
 import { HairlineDivider, OliveSprig } from './BotanicalMotifs';
 import { SafeImage } from './SafeImage';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface Point {
   x: number;
@@ -74,6 +75,8 @@ interface BenefitRowProps {
 function BenefitRow({ benefit, index, circleRef }: BenefitRowProps) {
   const rowRef = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
+  const { t } = useLanguage();
+  const text = t.benefits[benefit.id];
 
   useEffect(() => {
     const el = rowRef.current;
@@ -104,10 +107,10 @@ function BenefitRow({ benefit, index, circleRef }: BenefitRowProps) {
     >
       {/* Descriptive Text Block */}
       <div
-        className={`reveal-transition col-span-7 md:col-span-6 text-left transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`reveal-transition col-span-7 md:col-span-6 text-start transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isImageLeft
-            ? 'order-2 pl-1 sm:pl-3 md:pl-4 lg:pl-10'
-            : 'order-1 pr-1 sm:pr-3 md:pr-4 lg:pr-10'
+            ? 'order-2 ps-1 sm:ps-3 md:ps-4 lg:ps-10'
+            : 'order-1 pe-1 sm:pe-3 md:pe-4 lg:pe-10'
         } ${
           visible
             ? 'translate-x-0 translate-y-0 opacity-100'
@@ -118,28 +121,28 @@ function BenefitRow({ benefit, index, circleRef }: BenefitRowProps) {
       >
         {/* Quiet unboxed benefit metadata */}
         <div className="mb-1.5 flex flex-wrap items-center justify-start gap-1.5 text-[8.5px] font-medium tracking-[0.14em] text-[#D4A387] uppercase sm:mb-3 sm:gap-2.5 sm:text-[10.5px] sm:tracking-[0.22em] lg:mb-4 lg:text-[11px]">
-          <span className="tabular-nums">Benefit {benefit.number}</span>
+          <span className="tabular-nums">{t.benefitsSection.benefitLabel} {benefit.number}</span>
           <span aria-hidden="true" className="text-[#8F9E8B]/70">
             ·
           </span>
-          <span className="text-[#8F9E8B]">{benefit.pillar}</span>
+          <span className="text-[#8F9E8B]">{text.pillar}</span>
         </div>
 
         <h3 className="font-serif text-[clamp(1.05rem,3vw,2.6rem)] leading-[1.14] font-normal text-[#F9F7F4]">
-          {benefit.title}
+          {text.title}
         </h3>
 
         <p className="mt-1 font-serif text-[11.5px] leading-[1.32] italic text-[#E8C5B0]/90 sm:mt-2 sm:text-[15.5px] sm:leading-[1.4] lg:text-[19px]">
-          {benefit.subtitle}
+          {text.subtitle}
         </p>
 
-        <p className="mt-2 mr-auto ml-0 max-w-lg text-[10px] leading-[1.55] font-light text-[#F9F7F4]/80 sm:mt-4 sm:text-[12.5px] sm:leading-[1.75] lg:mt-5 lg:text-[14.5px] lg:leading-[1.85]">
-          {benefit.description}
+        <p className="mt-2 me-auto ms-0 max-w-lg text-[10px] leading-[1.55] font-light text-[#F9F7F4]/80 sm:mt-4 sm:text-[12.5px] sm:leading-[1.75] lg:mt-5 lg:text-[14.5px] lg:leading-[1.85]">
+          {text.description}
         </p>
 
         {/* Key Benefits List */}
-        <ul className="mt-2.5 space-y-1 border-t border-[#D4A387]/20 pt-2.5 text-left text-[9.5px] leading-[1.38] font-light text-[#D8D2C8]/90 sm:mt-5 sm:space-y-2 sm:pt-4 sm:text-[11.5px] lg:mt-6 lg:space-y-2.5 lg:pt-5 lg:text-[13px]">
-          {benefit.highlights.map((item) => (
+        <ul className="mt-2.5 space-y-1 border-t border-[#D4A387]/20 pt-2.5 text-start text-[9.5px] leading-[1.38] font-light text-[#D8D2C8]/90 sm:mt-5 sm:space-y-2 sm:pt-4 sm:text-[11.5px] lg:mt-6 lg:space-y-2.5 lg:pt-5 lg:text-[13px]">
+          {text.highlights.map((item) => (
             <li
               key={item}
               className="flex items-start justify-start gap-1.5 sm:gap-2.5"
@@ -193,7 +196,7 @@ function BenefitRow({ benefit, index, circleRef }: BenefitRowProps) {
           <span
             aria-hidden="true"
             className={`absolute -top-1 flex h-7 w-7 items-center justify-center rounded-full border border-[#D4A387]/75 bg-[#222720] font-serif text-[11px] tracking-wide text-[#E8C5B0] shadow-[0_6px_14px_rgba(0,0,0,0.45)] tabular-nums sm:h-9 sm:w-9 sm:text-[14px] lg:-top-2 lg:h-11 lg:w-11 lg:text-[16px] ${
-              isImageLeft ? 'right-1 sm:right-4 lg:right-6' : 'left-1 sm:left-4 lg:left-6'
+              isImageLeft ? 'end-1 sm:end-4 lg:end-6' : 'start-1 sm:start-4 lg:start-6'
             }`}
           >
             {benefit.number}
@@ -204,7 +207,7 @@ function BenefitRow({ benefit, index, circleRef }: BenefitRowProps) {
             aria-hidden="true"
             viewBox="0 0 20 20"
             className={`pointer-events-none absolute -bottom-0.5 h-2.5 w-2.5 text-[#E8C5B0]/75 sm:h-3.5 sm:w-3.5 lg:-bottom-1 lg:h-4 lg:w-4 ${
-              isImageLeft ? 'left-1.5 sm:left-5 lg:left-7' : 'right-1.5 sm:right-5 lg:right-7'
+              isImageLeft ? 'start-1.5 sm:start-5 lg:start-7' : 'end-1.5 sm:end-5 lg:end-7'
             }`}
             fill="currentColor"
           >
@@ -222,6 +225,7 @@ export function ServicesJourney() {
   const [svgSize, setSvgSize] = useState({ width: 0, height: 0 });
   const [segments, setSegments] = useState<CurveSegment[]>([]);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const { t, lang } = useLanguage();
 
   const measureCurves = useCallback(() => {
     const container = containerRef.current;
@@ -265,6 +269,12 @@ export function ServicesJourney() {
       window.clearTimeout(timer);
     };
   }, [measureCurves]);
+
+  // Text length and direction change with the language — re-measure the connector curves
+  useEffect(() => {
+    const timer = window.setTimeout(measureCurves, 60);
+    return () => window.clearTimeout(timer);
+  }, [lang, measureCurves]);
 
   // Drive progressive rose-gold path drawing smoothly on scroll
   useEffect(() => {
@@ -324,20 +334,18 @@ export function ServicesJourney() {
         {/* Section Header */}
         <div className="mx-auto mb-14 max-w-2xl text-center sm:mb-20 lg:mb-24">
           <p className="mb-3 text-[10px] font-medium tracking-[0.26em] text-[#D4A387] uppercase sm:mb-4 sm:text-xs">
-            Why Head Spa
+            {t.benefitsSection.eyebrow}
           </p>
           <h2
             id="benefits-heading"
             className="font-serif text-[clamp(1.75rem,4vw,3.5rem)] leading-[1.12] font-normal text-[#F9F7F4]"
           >
-            Six Transformative{' '}
-            <span className="italic text-[#E8C5B0]">Benefits of Head Spa</span>
+            {t.benefitsSection.titleStart}{' '}
+            <span className="italic text-[#E8C5B0]">{t.benefitsSection.titleAccent}</span>
           </h2>
           <HairlineDivider className="mx-auto my-5 w-32 sm:my-6 sm:w-44" />
           <p className="text-[13px] leading-[1.75] font-light text-[#D8D2C8]/85 sm:text-[15px] sm:leading-[1.85]">
-            More than a moment of pampering, holistic head spa care restores the
-            living balance of your scalp, strengthens every strand, and calms
-            both body and mind.
+            {t.benefitsSection.intro}
           </p>
         </div>
 
@@ -444,11 +452,11 @@ export function ServicesJourney() {
         {/* Quiet Closing Transition Banner into Booking / Contact */}
         <div className="mx-auto mt-16 max-w-2xl border-t border-[#D4A387]/25 pt-14 text-center sm:mt-20">
           <p className="font-serif text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.3] font-normal text-[#F9F7F4]">
-            Ready to pause the world for{' '}
-            <span className="italic text-[#E8C5B0]">ninety restorative minutes?</span>
+            {t.benefitsSection.closingStart}{' '}
+            <span className="italic text-[#E8C5B0]">{t.benefitsSection.closingAccent}</span>
           </p>
           <p className="mt-3 text-sm font-light text-[#D8D2C8]/80">
-            Reserve your private Head Spa ritual directly via WhatsApp or phone.
+            {t.benefitsSection.closingText}
           </p>
           <div className="mt-8">
             <button
@@ -456,9 +464,9 @@ export function ServicesJourney() {
               onClick={scrollToContact}
               className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-full border border-[#D4A387]/60 bg-[#2A3328]/75 px-8 py-3 text-[12px] font-medium tracking-[0.2em] text-[#F9F7F4] uppercase whitespace-nowrap transition-all duration-300 hover:border-[#E8C5B0] hover:bg-[#3D4A3A]/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C5B0] cursor-pointer"
             >
-              <span>Contact &amp; Reserve</span>
+              <span>{t.benefitsSection.closingButton}</span>
               <ArrowRight
-                className="h-3.5 w-3.5 text-[#E8C5B0] transition-transform duration-300 group-hover:translate-x-1"
+                className="h-3.5 w-3.5 text-[#E8C5B0] transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                 strokeWidth={1.6}
                 aria-hidden="true"
               />
