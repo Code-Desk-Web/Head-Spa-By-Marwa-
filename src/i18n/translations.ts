@@ -110,6 +110,7 @@ const en = {
     titleAccent: 'Types',
     intro: 'Every scalp has its own needs. Choose the session that suits you, or let us guide you after your scalp analysis.',
     book: 'Book this session',
+    bookShort: 'Book now',
     bookingMessage: 'Hello Head Spa by Marwa, I would like to book a',
     types: {
       detox: 'Scalp cleansing',
@@ -229,6 +230,7 @@ const ar: Dictionary = {
     titleAccent: 'الجلسات',
     intro: 'لكل فروة رأس احتياجاتها الخاصة. اختاري الجلسة المناسبة لكِ، أو دعينا نرشدك إليها بعد فحص فروة رأسك.',
     book: 'احجزي الجلسة',
+    bookShort: 'احجزي',
     bookingMessage: 'مرحباً Head Spa by Marwa، أود حجز جلسة',
     types: {
       detox: 'تنظيف الفروة',

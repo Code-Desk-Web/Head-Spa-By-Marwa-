@@ -77,12 +77,12 @@ export function SessionTypesSection() {
         </div>
 
         {/* Session cards */}
-        <ul className="flex flex-wrap justify-center gap-4 sm:gap-5 lg:gap-6">
+        <ul className="flex flex-wrap justify-center gap-3 sm:gap-5 lg:gap-6">
           {SESSION_TYPES.map((session, index) => (
             <li
               key={session.id}
               style={{ transitionDelay: `${120 + index * 90}ms` }}
-              className={`group relative isolate flex min-h-[300px] w-full flex-col items-center justify-center overflow-hidden rounded-[22px] border border-[#D4A387]/30 bg-[#1C211B] px-6 pt-9 pb-7 text-center shadow-[0_18px_44px_rgba(0,0,0,0.4)] transition-all sm:min-h-[330px] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#D4A387]/55 sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-16px)] ${
+              className={`group relative isolate flex min-h-[230px] w-[calc(50%-6px)] flex-col items-center justify-center overflow-hidden rounded-[18px] border border-[#D4A387]/30 bg-[#1C211B] px-3 pt-6 pb-5 text-center shadow-[0_18px_44px_rgba(0,0,0,0.4)] transition-all sm:min-h-[330px] sm:rounded-[22px] sm:px-6 sm:pt-9 sm:pb-7 duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#D4A387]/55 sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-16px)] ${
                 isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
               }`}
             >
@@ -99,32 +99,33 @@ export function SessionTypesSection() {
               />
 
               {/* Rose-gold ring with star */}
-              <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-[#D4A387]/50 bg-[#1C211B]/70 text-[#E8C5B0] shadow-[0_0_0_6px_rgba(212,163,135,0.08)] backdrop-blur-sm transition-colors duration-300 group-hover:border-[#E8C5B0]">
-                <StarMark className="h-5 w-5" />
+              <span className="mb-3 flex h-10 w-10 items-center sm:mb-5 sm:h-14 sm:w-14 justify-center rounded-full border border-[#D4A387]/50 bg-[#1C211B]/70 text-[#E8C5B0] shadow-[0_0_0_6px_rgba(212,163,135,0.08)] backdrop-blur-sm transition-colors duration-300 group-hover:border-[#E8C5B0]">
+                <StarMark className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
 
               <h3
                 lang="en"
                 dir="ltr"
-                className="en-serif font-serif text-[clamp(1.55rem,2.5vw,2rem)] leading-tight font-normal text-[#F9F7F4] [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]"
+                className="en-serif font-serif text-[1.15rem] leading-tight sm:text-[clamp(1.55rem,2.5vw,2rem)] font-normal text-[#F9F7F4] [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]"
               >
                 <span className="italic text-[#E8C5B0]">{session.name.split(' ')[0]}</span>{' '}
                 {session.name.split(' ').slice(1).join(' ')}
               </h3>
 
-              <p className="mt-2.5 text-[14px] leading-relaxed font-normal text-[#F2ECE4] [text-shadow:0_1px_8px_rgba(0,0,0,0.6)] sm:text-[15px]">
+              <p className="mt-1.5 text-[12px] leading-snug font-normal sm:mt-2.5 sm:text-[14px] sm:leading-relaxed text-[#F2ECE4] [text-shadow:0_1px_8px_rgba(0,0,0,0.6)] sm:text-[15px]">
                 {t.sessions.types[session.id]}
               </p>
 
-              <span aria-hidden="true" className="my-5 h-px w-14 bg-gradient-to-r from-transparent via-[#E8C5B0]/70 to-transparent" />
+              <span aria-hidden="true" className="my-3 h-px w-10 sm:my-5 sm:w-14 bg-gradient-to-r from-transparent via-[#E8C5B0]/70 to-transparent" />
 
               <a
                 href={bookingHref(session.name)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#D4A387]/45 bg-[#1C211B]/55 px-5 text-[12px] backdrop-blur-sm hover:border-[#E8C5B0] font-medium tracking-[0.16em] text-[#E8C5B0] uppercase transition-colors duration-300 hover:text-[#F9F7F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C5B0]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#D4A387]/45 bg-[#1C211B]/55 px-3 text-[10.5px] whitespace-nowrap backdrop-blur-sm hover:border-[#E8C5B0] font-medium tracking-[0.08em] sm:min-h-[40px] sm:gap-2 sm:px-5 sm:text-[12px] sm:tracking-[0.16em] text-[#E8C5B0] uppercase transition-colors duration-300 hover:text-[#F9F7F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C5B0]"
               >
-                <span>{t.sessions.book}</span>
+                <span className="sm:hidden">{t.sessions.bookShort}</span>
+                <span className="hidden sm:inline">{t.sessions.book}</span>
                 <ArrowRight
                   className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                   strokeWidth={1.6}
