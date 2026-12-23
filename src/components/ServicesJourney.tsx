@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { HEAD_SPA_BENEFITS, HeadSpaBenefit } from '../data/spaContent';
 import { HairlineDivider, OliveSprig } from './BotanicalMotifs';
 import { SafeImage } from './SafeImage';
@@ -122,43 +121,17 @@ function BenefitRow({ benefit, index, circleRef }: BenefitRowProps) {
         {/* Quiet unboxed benefit metadata */}
         <div className="mb-1.5 flex flex-wrap items-center justify-start gap-1.5 text-[8.5px] font-medium tracking-[0.14em] text-[#D4A387] uppercase sm:mb-3 sm:gap-2.5 sm:text-[10.5px] sm:tracking-[0.22em] lg:mb-4 lg:text-[11px]">
           <span className="tabular-nums">{t.benefitsSection.benefitLabel} {benefit.number}</span>
-          <span aria-hidden="true" className="text-[#8F9E8B]/70">
-            ·
-          </span>
-          <span className="text-[#8F9E8B]">{text.pillar}</span>
         </div>
 
         <h3 className="font-serif text-[clamp(1.05rem,3vw,2.6rem)] leading-[1.14] font-normal text-[#F9F7F4]">
           {text.title}
         </h3>
 
-        <p className="mt-1 font-serif text-[11.5px] leading-[1.32] italic text-[#E8C5B0]/90 sm:mt-2 sm:text-[15.5px] sm:leading-[1.4] lg:text-[19px]">
-          {text.subtitle}
-        </p>
 
         <p className="mt-2 me-auto ms-0 max-w-lg text-[10px] leading-[1.55] font-light text-[#F9F7F4]/80 sm:mt-4 sm:text-[12.5px] sm:leading-[1.75] lg:mt-5 lg:text-[14.5px] lg:leading-[1.85]">
           {text.description}
         </p>
 
-        {/* Key Benefits List */}
-        <ul className="mt-2.5 space-y-1 border-t border-[#D4A387]/20 pt-2.5 text-start text-[9.5px] leading-[1.38] font-light text-[#D8D2C8]/90 sm:mt-5 sm:space-y-2 sm:pt-4 sm:text-[11.5px] lg:mt-6 lg:space-y-2.5 lg:pt-5 lg:text-[13px]">
-          {text.highlights.map((item) => (
-            <li
-              key={item}
-              className="flex items-start justify-start gap-1.5 sm:gap-2.5"
-            >
-              <svg
-                viewBox="0 0 12 12"
-                className="mt-[3px] h-1.5 w-1.5 shrink-0 text-[#D4A387] sm:mt-1 sm:h-2 sm:w-2"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5L6 0Z" />
-              </svg>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
       </div>
 
       {/* Circular Rose-Gold Framed Image */}
@@ -312,18 +285,12 @@ export function ServicesJourney() {
     };
   }, []);
 
-  const scrollToContact = () => {
-    const contact = document.getElementById('contact');
-    if (contact) {
-      contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
 
   return (
     <section
       id="benefits"
       aria-labelledby="benefits-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[#1E1E20] via-[#222422] to-[#1D231C] py-16 sm:py-24 lg:py-36"
+      className="relative overflow-hidden bg-gradient-to-b from-[#1E1E20] via-[#222422] to-[#1D231C] pt-6 pb-16 sm:pt-10 sm:pb-24 lg:pt-14 lg:pb-36"
     >
       {/* Ambient botanical background accents */}
       <OliveSprig className="pointer-events-none absolute top-40 -right-8 h-96 w-48 rotate-6 text-[#8F9E8B]/10 lg:right-6" />
@@ -333,16 +300,16 @@ export function ServicesJourney() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
         {/* Section Header */}
         <div className="mx-auto mb-14 max-w-2xl text-center sm:mb-20 lg:mb-24">
-          <p className="mb-3 text-[10px] font-medium tracking-[0.26em] text-[#D4A387] uppercase sm:mb-4 sm:text-xs">
-            {t.benefitsSection.eyebrow}{' '}
-            <span lang="en" className="en-sans tracking-[0.26em]">Head Spa</span>
-          </p>
           <h2
             id="benefits-heading"
             className="font-serif text-[clamp(1.75rem,4vw,3.5rem)] leading-[1.12] font-normal text-[#F9F7F4]"
           >
             {t.benefitsSection.titleStart}{' '}
-            <span className="italic text-[#E8C5B0]">{t.benefitsSection.titleAccent}</span>
+            <span className="whitespace-nowrap">
+              {t.benefitsSection.brandPrefix}{' '}
+              <span lang="en" className="en-serif italic text-[#E8C5B0]">Head Spa</span>
+            </span>{' '}
+            <span className="italic text-[#E8C5B0]">{t.benefitsSection.titleEnd}</span>
           </h2>
           <HairlineDivider className="mx-auto my-5 w-32 sm:my-6 sm:w-44" />
           <p className="text-[13px] leading-[1.75] font-light text-[#D8D2C8]/85 sm:text-[15px] sm:leading-[1.85]">
@@ -448,31 +415,6 @@ export function ServicesJourney() {
               }}
             />
           ))}
-        </div>
-
-        {/* Quiet Closing Transition Banner into Booking / Contact */}
-        <div className="mx-auto mt-16 max-w-2xl border-t border-[#D4A387]/25 pt-14 text-center sm:mt-20">
-          <p className="font-serif text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.3] font-normal text-[#F9F7F4]">
-            {t.benefitsSection.closingStart}{' '}
-            <span className="italic text-[#E8C5B0]">{t.benefitsSection.closingAccent}</span>
-          </p>
-          <p className="mt-3 text-sm font-light text-[#D8D2C8]/80">
-            {t.benefitsSection.closingText}
-          </p>
-          <div className="mt-8">
-            <button
-              type="button"
-              onClick={scrollToContact}
-              className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-full border border-[#D4A387]/60 bg-[#2A3328]/75 px-8 py-3 text-[12px] font-medium tracking-[0.2em] text-[#F9F7F4] uppercase whitespace-nowrap transition-all duration-300 hover:border-[#E8C5B0] hover:bg-[#3D4A3A]/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C5B0] cursor-pointer"
-            >
-              <span>{t.benefitsSection.closingButton}</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 text-[#E8C5B0] transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
-                strokeWidth={1.6}
-                aria-hidden="true"
-              />
-            </button>
-          </div>
         </div>
       </div>
     </section>

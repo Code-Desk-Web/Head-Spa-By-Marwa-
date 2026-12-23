@@ -1,4 +1,4 @@
-import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { MapPin, Phone } from 'lucide-react';
 import {
   ALL_NAV_ITEMS,
   CONTACT_INFO,
@@ -23,23 +23,6 @@ function InstagramIcon({ className = '' }: { className?: string }) {
       <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
       <circle cx="12" cy="12" r="4.2" />
       <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function FacebookIcon({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M14.5 21v-8h2.8l.45-3.2h-3.25V7.75c0-.93.26-1.56 1.6-1.56h1.7V3.33A22.7 22.7 0 0 0 15.32 3c-2.46 0-4.14 1.5-4.14 4.25V9.8H8.35V13h2.83v8h3.32Z" />
     </svg>
   );
 }
@@ -160,15 +143,6 @@ export function FooterSection() {
                   >
                     {CONTACT_INFO.phoneDisplay}
                   </a>
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1.5 text-[12px] text-[#8F9E8B] transition-colors hover:text-[#E8C5B0]"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                    <span>{t.footer.whatsapp}</span>
-                  </a>
                 </div>
               </li>
 
@@ -178,27 +152,13 @@ export function FooterSection() {
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
-                <span className="max-w-[240px] leading-[1.6]">
-                  {t.footer.location}
+                <span lang="en" dir="ltr" className="en-sans max-w-[240px] leading-[1.6]">
+                  {CONTACT_INFO.address}
                 </span>
-              </li>
-
-              <li className="flex items-start justify-center gap-3 md:justify-start">
-                <Clock
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D4A387]"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-                <div className="space-y-0.5 leading-[1.6]">
-                  <p className="tabular-nums">{t.footer.hoursPrimary}</p>
-                  <p className="text-[12.5px] text-[#D8D2C8]/70">
-                    {t.footer.hoursSecondary}
-                  </p>
-                </div>
               </li>
             </ul>
 
-            {/* Social Media Links: Instagram & Facebook */}
+            {/* Social Media Links: WhatsApp & Instagram */}
             <div className="mt-7 flex items-center gap-3.5">
               <a
                 href={whatsappHref}
@@ -218,15 +178,6 @@ export function FooterSection() {
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D4A387]/40 bg-[#232821]/70 text-[#E8C5B0] transition-all duration-300 hover:border-[#E8C5B0] hover:bg-[#3D4A3A]/75 hover:text-[#F9F7F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C5B0]"
               >
                 <InstagramIcon className="h-[18px] w-[18px]" />
-              </a>
-              <a
-                href={CONTACT_INFO.facebookHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Head Spa by Marwa on Facebook"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D4A387]/40 bg-[#232821]/70 text-[#E8C5B0] transition-all duration-300 hover:border-[#E8C5B0] hover:bg-[#3D4A3A]/75 hover:text-[#F9F7F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C5B0]"
-              >
-                <FacebookIcon className="h-[18px] w-[18px]" />
               </a>
             </div>
           </div>

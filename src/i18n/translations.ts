@@ -10,11 +10,8 @@
 export type Lang = 'en' | 'ar';
 
 export interface BenefitText {
-  pillar: string;
   title: string;
-  subtitle: string;
   description: string;
-  highlights: string[];
 }
 
 const en = {
@@ -25,7 +22,8 @@ const en = {
   nav: {
     home: 'Home',
     about: 'About Us',
-    benefits: 'Benefits',
+    benefits: 'Steps',
+    sessions: 'Session Types',
     contact: 'Contact Us',
   } as Record<string, string>,
 
@@ -40,17 +38,18 @@ const en = {
     eyebrow: 'About Us',
     titleStart: 'Holistic Scalp Care,',
     titleAccent: 'Guided by Calm',
-    p1Start: 'Founded with a quiet devotion to restorative wellness,',
-    p1End: 'is a serene escape inspired by traditional Japanese head spa ceremonies. We believe radiant, resilient hair begins beneath the surface—with a balanced scalp and a rested nervous system.',
-    p2: 'Every appointment unfolds at an unhurried pace inside a softly lit private sanctuary. Blending gentle scalp diagnostics, rhythmic acupressure, warm cascading water therapy, and pure botanical infusions, each ritual releases tension from temple to soul while nourishing every strand from root to tip.',
+    welcomeStart: 'Welcome to',
+    welcomeEnd: ', where beauty meets relaxation.',
+    p2: 'Discover a unique Japanese-inspired spa experience designed to care for your scalp, nourish your hair, and give you a calm escape from everyday stress.',
+    p3: 'Our treatments combine deep scalp cleansing, soothing massage, and nourishing hair care to create a complete self-care experience.',
   },
 
   benefitsSection: {
-    eyebrow: 'Why',
-    titleStart: 'Six Transformative',
-    titleAccent: 'Benefits of Head Spa',
-    intro: 'More than a moment of pampering, holistic head spa care restores the living balance of your scalp, strengthens every strand, and calms both body and mind.',
-    benefitLabel: 'Benefit',
+    titleStart: 'Steps of a',
+    brandPrefix: 'Professional',
+    titleEnd: 'Session',
+    intro: 'Every session follows nine unhurried steps, from a careful scalp analysis to the final styling, so you leave with a clean scalp, nourished hair and a deeply rested mind.',
+    benefitLabel: 'Step',
     closingStart: 'Ready to pause the world for',
     closingAccent: 'ninety restorative minutes?',
     closingText: 'Reserve your private Head Spa ritual directly via WhatsApp or phone.',
@@ -58,90 +57,75 @@ const en = {
   },
 
   benefits: {
-    'benefit-detox': {
-      pillar: 'Purification',
-      title: 'Deep Scalp Detoxification',
-      subtitle: 'A fresh, breathable foundation for healthier hair.',
+    'step-01': {
+      title: 'Scalp Analysis & Needs Assessment',
       description:
-        'Daily styling residue, mineral deposits, and excess sebum quietly accumulate around each hair follicle. Through gentle botanical exfoliation and clarifying oils, a head spa thoroughly purifies the scalp surface so follicles remain clear and balanced.',
-      highlights: [
-        'Clears buildup, pollutants, and stubborn product residue',
-        'Rebalances oil production for longer-lasting freshness',
-        'Creates the ideal environment for optimal nutrient absorption',
-      ],
+        'We begin with a careful look at your scalp and hair type, so every product and step is chosen just for you.',
     },
-    'benefit-growth': {
-      pillar: 'Vitality',
-      title: 'Stimulated Circulation & Hair Growth',
-      subtitle: 'Nourishing every root from within through gentle touch.',
+    'step-02': {
+      title: 'Brushing & Detangling',
       description:
-        'Intentional rhythmic massage and wooden bristle stimulation awaken sluggish micro-circulation across the crown. Increased blood flow delivers vital oxygen and nutrients directly to the hair bulbs, supporting fuller, more resilient growth over time.',
-      highlights: [
-        'Boosts oxygen and nutrient delivery to dormant follicles',
-        'Encourages visibly stronger, thicker hair density',
-        'Helps reduce breakage and premature shedding',
-      ],
+        'Your hair is gently brushed to release any tangles and prepare it for cleansing, without pulling or breakage.',
     },
-    'benefit-stress': {
-      pillar: 'Release',
-      title: 'Deep Stress & Tension Relief',
-      subtitle: 'Melting away quiet weight held in temple, jaw, and neck.',
+    'step-03': {
+      title: 'Scalp Cleansing with a Suited Product',
       description:
-        'The scalp holds hundreds of delicate nerve endings and tight fascia shaped by daily stress and screen fatigue. Slow Japanese acupressure gently eases cranial and shoulder tension, quieting an overactive nervous system within minutes.',
-      highlights: [
-        'Relieves tension headaches, jaw clenching, and neck stiffness',
-        'Calms the parasympathetic nervous system for profound ease',
-        'Leaves face and forehead feeling softly lifted and relaxed',
-      ],
+        'A product matched to your scalp type lifts excess oil and product residue, leaving the scalp ready to absorb care.',
     },
-    'benefit-hydration': {
-      pillar: 'Hydrotherapy',
-      title: 'Balanced Hydration & Soothed Scalp',
-      subtitle: 'Restoring comfort with warm water and herbal steam.',
+    'step-04': {
+      title: 'Circular Scalp Massage',
       description:
-        'Layered cascades from a warm water halo combined with delicate botanical steam gently soften dry patches, calm redness, and replenish lost moisture. Sensitive, flaky, or tight scalps feel immediately comforted without heavy residue.',
-      highlights: [
-        'Soothes dryness, itching, and seasonal scalp irritation',
-        'Opens hair cuticles softly to lock in calming hydration',
-        'Restores a healthy, supple scalp moisture barrier',
-      ],
+        'Slow, circular movements awaken circulation across the scalp and melt away tension from the very first touch.',
     },
-    'benefit-shine': {
-      pillar: 'Revitalization',
-      title: 'Luminous Shine & Stronger Strands',
-      subtitle: 'Weightless softness and natural mirror-like lustre.',
+    'step-05': {
+      title: 'Water Therapy — The Waterfall',
       description:
-        'Targeted botanical masks infused with plant lipids, proteins, and soothing sage extracts smooth frayed cuticles from mid-lengths to ends. Hair emerges visibly silkier, easier to detangle, and naturally radiant without silicone buildup.',
-      highlights: [
-        'Replenishes elasticity to dry, heat-stressed, or colored hair',
-        'Smooths frizz and seals cuticles for natural glossy shine',
-        'Leaves hair airy, soft, and effortlessly manageable',
-      ],
+        'A continuous flow of warm water cascades over your scalp, cleansing it gently while you sink into deep relaxation.',
     },
-    'benefit-sleep': {
-      pillar: 'Stillness',
-      title: 'Restorative Sleep & Mental Clarity',
-      subtitle: 'Quiet serenity that lingers long after you leave.',
+    'step-06': {
+      title: 'Shampoo Wash',
       description:
-        'By pairing rhythmic warm-water acoustics with unhurried therapeutic touch, head spa lowers cortisol levels and gently clears mental fog. Guests frequently notice deeper, more uninterrupted sleep and renewed clarity for days afterward.',
-      highlights: [
-        'Lowers stress hormones and quiets racing thoughts',
-        'Supports deeper, more restorative nighttime sleep',
-        'Restores gentle focus, calm energy, and emotional balance',
-      ],
+        'A gentle shampoo suited to your hair type cleanses from root to tip while keeping its natural balance.',
+    },
+    'step-07': {
+      title: 'Hydrating Mask for Your Hair Type',
+      description:
+        'A nourishing mask chosen for your hair type is left to soak in, restoring softness and natural shine.',
+    },
+    'step-08': {
+      title: 'Gentle Neck & Shoulder Massage',
+      description:
+        'A soft massage for the neck and shoulders releases the tension built up from daily stress and long hours of sitting.',
+    },
+    'step-09': {
+      title: 'Rinse, Dry & Style',
+      description:
+        'Your hair is rinsed, dried and styled with care, so you leave feeling fresh, light and completely calm.',
     },
   } as Record<string, BenefitText>,
+
+  sessions: {
+    eyebrow: 'Choose Your Ritual',
+    titleStart: 'Session',
+    titleAccent: 'Types',
+    intro: 'Every scalp has its own needs. Choose the session that suits you, or let us guide you after your scalp analysis.',
+    book: 'Book this session',
+    bookingMessage: 'Hello Head Spa by Marwa, I would like to book a',
+    types: {
+      detox: 'Scalp cleansing',
+      hydrating: 'Hair hydration',
+      relaxing: 'Relaxation & massage',
+      oily: 'Care for oily scalps',
+      sensitive: 'Gentle care for sensitive scalps',
+    } as Record<string, string>,
+  },
 
   footer: {
     thanks: 'Thank you for stepping into our sanctuary. We look forward to welcoming you for an unhurried ritual of deep scalp restoration and quiet serenity.',
     explore: 'Explore',
     contact: 'Contact Us',
-    whatsapp: 'Message on WhatsApp',
     whatsappButton: 'Book on WhatsApp',
     whatsappMessage: 'Hello Head Spa by Marwa, I would love to book a ritual.',
-    location: 'New Cairo, Fifth Settlement — Private Sanctuary Suite',
-    hoursPrimary: 'Tuesday – Sunday: 10:00 AM – 9:00 PM',
-    hoursSecondary: 'Monday: By Private Appointment',
     rights: 'All rights reserved.',
     tagline: 'Holistic Japanese Head Spa & Scalp Sanctuary',
   },
@@ -157,7 +141,8 @@ const ar: Dictionary = {
   nav: {
     home: 'الرئيسية',
     about: 'من نحن',
-    benefits: 'الفوائد',
+    benefits: 'الخطوات',
+    sessions: 'أنواع الجلسات',
     contact: 'تواصلي معنا',
   },
 
@@ -172,17 +157,18 @@ const ar: Dictionary = {
     eyebrow: 'من نحن',
     titleStart: 'عناية شاملة بفروة الرأس،',
     titleAccent: 'يقودها الهدوء',
-    p1Start: 'انطلاقاً من شغف هادئ بالعافية والاسترخاء، يقدّم',
-    p1End: 'ملاذاً هادئاً مستوحى من طقوس سبا الرأس اليابانية التقليدية. نؤمن أن الشعر المشرق القوي يبدأ من الجذور، من فروة رأس متوازنة وأعصاب مرتاحة.',
-    p2: 'كل جلسة تمضي على مهل في مكان خاص بإضاءة ناعمة. نجمع بين فحص لطيف لفروة الرأس، وتدليك بالضغط الإيقاعي، وعلاج بالماء الدافئ المتدفق، وزيوت نباتية نقية، لتتخلصي من التوتر وتتغذى كل شعرة من الجذور حتى الأطراف.',
+    welcomeStart: 'مرحبا بك في',
+    welcomeEnd: '، حيث يلتقي الجمال بالاسترخاء.',
+    p2: 'اكتشف تجربة spa فريدة مستوحاة من اليابان مصممة للعناية بفروة رأسك وتغذية شعرك ومنحك ملاذا هادئا من الإجهاد اليومي.',
+    p3: 'تجمع علاجاتنا بين التطهير العميق لفروة الرأس والتدليك المريح والعناية بالشعر المغذية لخلق تجربة رعاية ذاتية كاملة.',
   },
 
   benefitsSection: {
-    eyebrow: 'لماذا',
-    titleStart: 'ست فوائد',
-    titleAccent: 'تصنع الفرق',
-    intro: 'أكثر من مجرد لحظة دلال؛ العناية الشاملة بفروة الرأس تعيد لها توازنها الطبيعي، وتقوي كل شعرة، وتمنح الجسد والعقل هدوءاً عميقاً.',
-    benefitLabel: 'الفائدة',
+    titleStart: 'خطوات جلسة',
+    brandPrefix: 'الـ',
+    titleEnd: 'الاحترافية',
+    intro: 'تمر كل جلسة بتسع خطوات هادئة، من فحص فروة الرأس حتى تصفيف الشعر، لتخرجي بفروة نظيفة وشعر مرطب واسترخاء عميق.',
+    benefitLabel: 'الخطوة',
     closingStart: 'مستعدة توقفي العالم',
     closingAccent: 'لتسعين دقيقة من الاسترخاء؟',
     closingText: 'احجزي جلستك الخاصة مباشرة عبر واتساب أو بالهاتف.',
@@ -190,77 +176,66 @@ const ar: Dictionary = {
   },
 
   benefits: {
-    'benefit-detox': {
-      pillar: 'التنقية',
-      title: 'تنظيف عميق لفروة الرأس',
-      subtitle: 'أساس نقي يتنفس لشعر أكثر صحة.',
+    'step-01': {
+      title: 'فحص فروة الرأس وتحديد احتياجاتها',
       description:
-        'بقايا منتجات التصفيف والأملاح والدهون الزائدة تتراكم يومياً حول بصيلات الشعر. بتقشير نباتي لطيف وزيوت منقية، ينظف Head Spa سطح فروة الرأس بعمق لتبقى البصيلات نظيفة ومتوازنة.',
-      highlights: [
-        'يزيل التراكمات والملوثات وبقايا المنتجات العنيدة',
-        'يوازن إفراز الدهون لانتعاش يدوم أطول',
-        'يهيئ فروة الرأس لامتصاص أفضل للعناصر المغذية',
-      ],
+        'نبدأ بفحص دقيق لفروة رأسك ونوع شعرك، لنختار المنتجات والخطوات الأنسب لكِ تحديداً.',
     },
-    'benefit-growth': {
-      pillar: 'الحيوية',
-      title: 'تنشيط الدورة الدموية ونمو الشعر',
-      subtitle: 'تغذية كل جذر من الداخل بلمسة لطيفة.',
+    'step-02': {
+      title: 'تمشيط الشعر وفك التشابكات',
       description:
-        'التدليك الإيقاعي والفرشاة الخشبية ينشطان الدورة الدموية في فروة الرأس، فيصل الأكسجين والعناصر الغذائية مباشرة إلى بصيلات الشعر، مما يدعم نمواً أكثف وأقوى مع الوقت.',
-      highlights: [
-        'يزيد وصول الأكسجين والغذاء إلى البصيلات الخاملة',
-        'يساعد على شعر أقوى وأكثف بشكل ملحوظ',
-        'يقلل التقصف والتساقط المبكر',
-      ],
+        'نمشّط شعرك بلطف لفك أي تشابكات وتجهيزه للتنظيف، دون شد أو تقصف.',
     },
-    'benefit-stress': {
-      pillar: 'الاسترخاء',
-      title: 'تخفيف عميق للتوتر والشد',
-      subtitle: 'يذيب الثقل المختبئ في الصدغين والفك والرقبة.',
+    'step-03': {
+      title: 'تنظيف الفروة باستخدام منتج مناسب',
       description:
-        'تحتوي فروة الرأس على مئات النهايات العصبية التي يرهقها التوتر اليومي والشاشات. الضغط الياباني الهادئ يخفف شد الرأس والكتفين ويهدئ الأعصاب خلال دقائق.',
-      highlights: [
-        'يخفف صداع التوتر وشد الفك وتيبس الرقبة',
-        'يهدئ الجهاز العصبي ويمنح راحة عميقة',
-        'يترك الوجه والجبهة أكثر ارتخاءً وإشراقاً',
-      ],
+        'منتج مختار حسب نوع فروة رأسك يزيل الدهون الزائدة وبقايا المنتجات، ويهيئ الفروة لامتصاص العناية.',
     },
-    'benefit-hydration': {
-      pillar: 'العلاج بالماء',
-      title: 'ترطيب متوازن وفروة رأس هادئة',
-      subtitle: 'راحة يعيدها الماء الدافئ وبخار الأعشاب.',
+    'step-04': {
+      title: 'عمل مساج لفروة الرأس بحركات دائرية',
       description:
-        'تدفق الماء الدافئ مع بخار الأعشاب اللطيف يليّن المناطق الجافة ويهدئ الاحمرار ويعيد الرطوبة المفقودة. تشعر فروة الرأس الحساسة أو المتقشرة بالراحة فوراً دون أي إحساس بالثقل.',
-      highlights: [
-        'يهدئ الجفاف والحكة وتهيج فروة الرأس الموسمي',
-        'يفتح مسام الشعر بلطف ليحتفظ بالترطيب',
-        'يعيد لفروة الرأس حاجزها الطبيعي للرطوبة',
-      ],
+        'حركات دائرية هادئة تنشّط الدورة الدموية في فروة الرأس، وتذيب التوتر من أول لمسة.',
     },
-    'benefit-shine': {
-      pillar: 'الانتعاش',
-      title: 'لمعان مشرق وشعر أقوى',
-      subtitle: 'نعومة خفيفة ولمعان طبيعي كالمرآة.',
+    'step-05': {
+      title: 'استخدام جهاز المياه أو الـ Waterfall',
       description:
-        'ماسكات نباتية غنية بالزيوت والبروتينات وخلاصة المريمية تنعّم أطراف الشعر المتضررة. يخرج الشعر أنعم وأسهل في التسريح ومشرقاً بشكل طبيعي دون تراكم السيليكون.',
-      highlights: [
-        'يعيد المرونة للشعر الجاف أو المصبوغ أو المتضرر من الحرارة',
-        'يقلل الهيشان ويغلق مسام الشعر للمعان طبيعي',
-        'يترك الشعر خفيفاً وناعماً وسهل التصفيف',
-      ],
+        'تنساب المياه الدافئة على فروة رأسك بشكل متواصل، فتتنظف بلطف بينما تشعرين باسترخاء عميق.',
     },
-    'benefit-sleep': {
-      pillar: 'السكينة',
-      title: 'نوم مريح وصفاء ذهني',
-      subtitle: 'هدوء يبقى معكِ طويلاً بعد الجلسة.',
+    'step-06': {
+      title: 'غسل الشعر بالشامبو',
       description:
-        'صوت الماء الدافئ مع اللمسات العلاجية الهادئة يخفضان هرمونات التوتر ويصفيان الذهن. كثير من عميلاتنا يلاحظن نوماً أعمق وتركيزاً أفضل لأيام بعد الجلسة.',
-      highlights: [
-        'يخفض هرمونات التوتر ويهدئ تزاحم الأفكار',
-        'يساعد على نوم أعمق وأكثر راحة',
-        'يعيد التركيز والطاقة الهادئة والتوازن النفسي',
-      ],
+        'نغسل شعرك بشامبو لطيف يناسب نوعه، لينظفه من الجذور حتى الأطراف ويحافظ على توازنه الطبيعي.',
+    },
+    'step-07': {
+      title: 'وضع ماسك ترطيب مناسب لنوع الشعر',
+      description:
+        'ماسك مغذٍ نختاره حسب نوع شعرك، نتركه ليتغلغل ويعيد للشعر نعومته ولمعانه.',
+    },
+    'step-08': {
+      title: 'مساج خفيف للرقبة والكتفين',
+      description:
+        'مساج ناعم للرقبة والكتفين يفك الشد المتراكم من الإجهاد اليومي وساعات الجلوس الطويلة.',
+    },
+    'step-09': {
+      title: 'شطف الشعر وتجفيفه وتصفيفه',
+      description:
+        'نشطف شعرك جيداً ثم نجففه ونصففه بعناية، لتخرجي بشعر منتعش وخفيف وإحساس كامل بالهدوء.',
+    },
+  },
+
+  sessions: {
+    eyebrow: 'اختاري جلستك',
+    titleStart: 'أنواع',
+    titleAccent: 'الجلسات',
+    intro: 'لكل فروة رأس احتياجاتها الخاصة. اختاري الجلسة المناسبة لكِ، أو دعينا نرشدك إليها بعد فحص فروة رأسك.',
+    book: 'احجزي الجلسة',
+    bookingMessage: 'مرحباً Head Spa by Marwa، أود حجز جلسة',
+    types: {
+      detox: 'تنظيف الفروة',
+      hydrating: 'ترطيب الشعر',
+      relaxing: 'الاسترخاء والمساج',
+      oily: 'العناية بالفروة الدهنية',
+      sensitive: 'عناية لطيفة بالفروة الحساسة',
     },
   },
 
@@ -268,12 +243,8 @@ const ar: Dictionary = {
     thanks: 'شكراً لزيارتك ملاذنا. نتطلع لاستقبالك في جلسة هادئة لاستعادة صحة فروة رأسك وصفائك.',
     explore: 'تصفحي',
     contact: 'تواصلي معنا',
-    whatsapp: 'راسلينا على واتساب',
     whatsappButton: 'احجزي عبر واتساب',
     whatsappMessage: 'مرحباً Head Spa by Marwa، أود حجز جلسة.',
-    location: 'القاهرة الجديدة، التجمع الخامس — جناح خاص',
-    hoursPrimary: 'الثلاثاء – الأحد: 10 صباحاً – 9 مساءً',
-    hoursSecondary: 'الاثنين: بموعد مسبق فقط',
     rights: 'جميع الحقوق محفوظة.',
     tagline: 'سبا الرأس الياباني والعناية الشاملة بفروة الرأس',
   },

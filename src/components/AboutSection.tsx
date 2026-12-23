@@ -30,7 +30,7 @@ export function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[#1F261E] via-[#273125] to-[#1E1E20] py-14 sm:py-24 lg:py-36"
+      className="relative overflow-hidden bg-gradient-to-b from-[#1F261E] via-[#273125] to-[#1E1E20] pt-14 pb-8 sm:pt-24 sm:pb-12 lg:pt-36 lg:pb-16"
     >
       {/* Subtle botanical background line art echoing the logo's olive branch */}
       <OliveSprig className="pointer-events-none absolute -left-8 top-10 h-52 w-28 text-[#8F9E8B]/14 sm:left-4 sm:top-16 sm:h-80 sm:w-44 lg:left-10 lg:h-96 lg:w-52" />
@@ -60,15 +60,14 @@ export function AboutSection() {
 
             <div className="space-y-2.5 text-[10.5px] leading-[1.58] font-light text-[#F9F7F4]/82 sm:space-y-4 sm:text-[13px] sm:leading-[1.78] lg:space-y-5 lg:text-[15px] lg:leading-[1.85]">
               <p>
-                {t.about.p1Start}{' '}
+                {t.about.welcomeStart}{' '}
                 <span lang="en" className="en-sans font-normal text-[#E8C5B0]">
                   Head Spa by Marwa
-                </span>{' '}
-                {t.about.p1End}
+                </span>
+                {t.about.welcomeEnd}
               </p>
-              <p>
-                {t.about.p2}
-              </p>
+              <p>{t.about.p2}</p>
+              <p>{t.about.p3}</p>
             </div>
           </div>
 

@@ -2,31 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Pause, Play } from 'lucide-react';
 import { HERO_MEDIA } from '../data/spaContent';
 import { HairlineDivider } from './BotanicalMotifs';
-import { SafeImage } from './SafeImage';
 import { useLanguage } from '../i18n/LanguageContext';
-
-interface SteamParticle {
-  x: number;
-  y: number;
-  radius: number;
-  vx: number;
-  vy: number;
-  alpha: number;
-  life: number;
-  maxLife: number;
-}
-
-interface WaterDroplet {
-  x: number;
-  y: number;
-  len: number;
-  speed: number;
-  alpha: number;
-}
 
 export function HeroSection() {
   const { t } = useLanguage();
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [motionPaused, setMotionPaused] = useState(false);
 
   useEffect(() => {
@@ -36,113 +16,17 @@ export function HeroSection() {
     }
   }, []);
 
-  // Gentle ambient canvas simulating rising spa steam mist and soft shimmering water drops
+  // Play / pause the background video with the motion button
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || motionPaused) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animId = 0;
-    let width = 0;
-    let height = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    const steam: SteamParticle[] = Array.from({ length: 18 }, () => ({
-      x: Math.random() * width,
-      y: height * (0.45 + Math.random() * 0.55),
-      radius: 70 + Math.random() * 110,
-      vx: (Math.random() - 0.5) * 0.18,
-      vy: -(0.14 + Math.random() * 0.22),
-      alpha: 0.025 + Math.random() * 0.04,
-      life: Math.random() * 400,
-      maxLife: 380 + Math.random() * 260,
-    }));
-
-    const drops: WaterDroplet[] = Array.from({ length: 24 }, () => ({
-      x: width * (0.28 + Math.random() * 0.2),
-      y: height * Math.random(),
-      len: 16 + Math.random() * 26,
-      speed: 2.2 + Math.random() * 2.1,
-      alpha: 0.08 + Math.random() * 0.16,
-    }));
-
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      // Soft warm rising steam plumes
-      for (const p of steam) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life += 1;
-
-        const progress = p.life / p.maxLife;
-        const fade = Math.sin(progress * Math.PI);
-        const currentAlpha = p.alpha * fade;
-
-        if (currentAlpha > 0.002) {
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
-          grad.addColorStop(0, `rgba(249, 247, 244, ${currentAlpha})`);
-          grad.addColorStop(0.55, `rgba(212, 163, 135, ${currentAlpha * 0.35})`);
-          grad.addColorStop(1, 'rgba(30, 30, 32, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (p.life >= p.maxLife || p.y + p.radius < 0) {
-          p.x = width * (0.1 + Math.random() * 0.8);
-          p.y = height * (0.65 + Math.random() * 0.35);
-          p.life = 0;
-        }
-      }
-
-      // Delicate warm water-halo shimmer streaks
-      ctx.lineWidth = 0.85;
-      for (const d of drops) {
-        d.y += d.speed;
-        const fadeTop = Math.min(1, d.y / (height * 0.25));
-        const fadeBot = Math.max(0, 1 - Math.max(0, d.y - height * 0.65) / (height * 0.35));
-        const alpha = d.alpha * fadeTop * fadeBot;
-
-        if (alpha > 0.005) {
-          const grad = ctx.createLinearGradient(d.x, d.y, d.x, d.y + d.len);
-          grad.addColorStop(0, 'rgba(232, 197, 176, 0)');
-          grad.addColorStop(0.5, `rgba(232, 197, 176, ${alpha})`);
-          grad.addColorStop(1, 'rgba(249, 247, 244, 0)');
-          ctx.strokeStyle = grad;
-          ctx.beginPath();
-          ctx.moveTo(d.x, d.y);
-          ctx.lineTo(d.x, d.y + d.len);
-          ctx.stroke();
-        }
-
-        if (d.y > height * 0.95) {
-          d.y = -d.len - Math.random() * 80;
-          d.x = width * (0.28 + Math.random() * 0.2);
-        }
-      }
-
-      animId = requestAnimationFrame(draw);
-    };
-
-    animId = requestAnimationFrame(draw);
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
+    const video = videoRef.current;
+    if (!video) return;
+    if (motionPaused) {
+      video.pause();
+    } else {
+      video.play().catch(() => {
+        // autoplay blocked — the poster frame stays visible
+      });
+    }
   }, [motionPaused]);
 
   const scrollToAbout = () => {
@@ -160,28 +44,24 @@ export function HeroSection() {
     >
       {/* Full-bleed Ambient Head Spa Visual Layer */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <SafeImage
-          src={HERO_MEDIA.image}
-          alt={HERO_MEDIA.alt}
-          loading="eager"
-          className={`h-full w-full object-cover object-center ${
-            motionPaused ? '' : 'animate-hero-drift'
-          }`}
-        />
-
-        {/* Living steam mist & water shimmer canvas overlay */}
-        <canvas
-          ref={canvasRef}
+        {/* Background video of a real head spa water ritual */}
+        <video
+          ref={videoRef}
+          src={HERO_MEDIA.video}
+          poster={HERO_MEDIA.poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
           aria-hidden="true"
-          className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${
-            motionPaused ? 'opacity-0' : 'opacity-100'
-          }`}
+          className="h-full w-full object-cover object-[center_35%] md:object-[center_12%]"
         />
 
         {/* Subtle dark blur overlay & layered charcoal/olive scrims for effortless text legibility */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[#18191B]/42 backdrop-blur-[1.5px]"
+          className="absolute inset-0 bg-[#18191B]/34 md:bg-[#18191B]/26"
         />
         <div
           aria-hidden="true"
