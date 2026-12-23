@@ -113,11 +113,9 @@ const en = {
     bookShort: 'Book now',
     bookingMessage: 'Hello Head Spa by Marwa, I would like to book a',
     types: {
-      detox: 'Scalp cleansing',
-      hydrating: 'Hair hydration',
-      relaxing: 'Relaxation & massage',
-      oily: 'Care for oily scalps',
-      sensitive: 'Gentle care for sensitive scalps',
+      detox: 'Scalp cleansing, relaxation & massage',
+      hydrating: 'Hair hydration, relaxation & massage',
+      oily: 'Oily scalp care, relaxation & massage',
     } as Record<string, string>,
   },
 
@@ -233,11 +231,9 @@ const ar: Dictionary = {
     bookShort: 'احجزي',
     bookingMessage: 'مرحباً Head Spa by Marwa، أود حجز جلسة',
     types: {
-      detox: 'تنظيف الفروة',
-      hydrating: 'ترطيب الشعر',
-      relaxing: 'الاسترخاء والمساج',
-      oily: 'العناية بالفروة الدهنية',
-      sensitive: 'عناية لطيفة بالفروة الحساسة',
+      detox: 'تنظيف الفروة والاسترخاء والمساج',
+      hydrating: 'ترطيب الشعر والاسترخاء والمساج',
+      oily: 'العناية بالفروة الدهنية والاسترخاء والمساج',
     },
   },
 

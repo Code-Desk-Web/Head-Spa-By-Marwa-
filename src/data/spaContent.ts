@@ -129,22 +129,10 @@ export const SESSION_TYPES = [
     alt: 'Hydrating mask smoothed through glossy dark hair',
   },
   {
-    id: 'relaxing',
-    name: 'Relaxing Head Spa',
-    image: '/src/assets/images/service_acupressure_massage_1797690695369.jpg',
-    alt: 'Relaxed woman receiving a calming head massage',
-  },
-  {
     id: 'oily',
     name: 'Oily Scalp Head Spa',
     image: '/src/assets/images/service_water_halo_1797690695561.jpg',
     alt: 'Warm water cascading over the scalp to cleanse excess oil',
-  },
-  {
-    id: 'sensitive',
-    name: 'Sensitive Scalp Spa',
-    image: '/src/assets/images/benefit_mental_clarity_1797691002175.jpg',
-    alt: 'Calm woman resting after a gentle sensitive scalp treatment',
   },
 ];
 
