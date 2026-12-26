@@ -136,10 +136,23 @@ export const SESSION_TYPES = [
   },
 ];
 
+// Massage section: cover photo + the English name of each massage type
+// (all other text is in src/i18n/translations.ts → massages)
+export const MASSAGE_ENGLISH_NAMES: Record<string, string> = {
+  manual: 'Relaxing Manual Massage',
+  back: 'Wood Therapy & Machine-Assisted Back Massage',
+  fullbody: 'Full Body Wood Therapy & Machine-Assisted Massage',
+};
+
+export const MASSAGE_MEDIA = {
+  image: '/src/assets/images/benefit_mental_clarity_1797691002175.jpg',
+  alt: 'Relaxed woman resting during a massage session at the spa',
+};
+
 export const CONTACT_INFO = {
-  phoneDisplay: '+20 120 589 4625',
-  phoneHref: 'tel:+201205894625',
-  whatsappNumber: '201205894625',
+  phoneDisplay: '+20 109 105 2656',
+  phoneHref: 'tel:+201091052656',
+  whatsappNumber: '201091052656',
   address: 'Tarh El Bahr, El Manakh, Port Said',
   instagramHref: 'https://www.instagram.com/head_spa_by_marwa/',
   email: 'reservations@headspabymarwa.com',

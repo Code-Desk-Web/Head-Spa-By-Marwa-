@@ -34,13 +34,11 @@ export function SessionTypesSection() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
 
-  const bookingHref = (sessionName: string) =>
+  // WhatsApp message with the session name + its description and an inquiry
+  const bookingHref = (sessionName: string, details: string) =>
     `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
-      `${t.sessions.bookingMessage} ${sessionName}`
+      t.sessions.bookingMessage.replace('{session}', sessionName).replace('{details}', details)
     )}`;
 
   return (
@@ -48,7 +46,7 @@ export function SessionTypesSection() {
       id="sessions"
       ref={sectionRef}
       aria-labelledby="sessions-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[#1D231C] via-[#222822] to-[#1E1E20] py-16 sm:py-24 lg:py-32"
+      className="relative overflow-hidden bg-gradient-to-b from-[#1D231C] via-[#222822] to-[#1E1E20] pt-16 pb-10 sm:pt-24 sm:pb-12 lg:pt-32 lg:pb-14"
     >
       <OliveSprig className="pointer-events-none absolute top-24 -left-10 h-80 w-44 -scale-x-100 -rotate-6 text-[#D4A387]/9 lg:left-6" />
       <OliveSprig className="pointer-events-none absolute bottom-40 -right-8 h-80 w-44 rotate-12 text-[#8F9E8B]/10 lg:right-8" />
@@ -119,7 +117,7 @@ export function SessionTypesSection() {
               <span aria-hidden="true" className="my-3 h-px w-10 sm:my-5 sm:w-14 bg-gradient-to-r from-transparent via-[#E8C5B0]/70 to-transparent" />
 
               <a
-                href={bookingHref(session.name)}
+                href={bookingHref(session.name, t.sessions.types[session.id])}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#D4A387]/45 bg-[#1C211B]/55 px-3 text-[10.5px] whitespace-nowrap backdrop-blur-sm hover:border-[#E8C5B0] font-medium tracking-[0.08em] sm:min-h-[40px] sm:gap-2 sm:px-5 sm:text-[12px] sm:tracking-[0.16em] text-[#E8C5B0] uppercase transition-colors duration-300 hover:text-[#F9F7F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C5B0]"
@@ -135,31 +133,6 @@ export function SessionTypesSection() {
             </li>
           ))}
         </ul>
-
-        {/* Quiet Closing Transition Banner into Booking / Contact */}
-        <div className="mx-auto mt-16 max-w-2xl border-t border-[#D4A387]/25 pt-14 text-center sm:mt-20">
-          <p className="font-serif text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.3] font-normal text-[#F9F7F4]">
-            {t.benefitsSection.closingStart}{' '}
-            <span className="italic text-[#E8C5B0]">{t.benefitsSection.closingAccent}</span>
-          </p>
-          <p className="mt-3 text-sm font-light text-[#D8D2C8]/80">
-            {t.benefitsSection.closingText}
-          </p>
-          <div className="mt-8">
-            <button
-              type="button"
-              onClick={scrollToContact}
-              className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-full border border-[#D4A387]/60 bg-[#2A3328]/75 px-8 py-3 text-[12px] font-medium tracking-[0.2em] text-[#F9F7F4] uppercase whitespace-nowrap transition-all duration-300 hover:border-[#E8C5B0] hover:bg-[#3D4A3A]/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C5B0] cursor-pointer"
-            >
-              <span>{t.benefitsSection.closingButton}</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 text-[#E8C5B0] transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
-                strokeWidth={1.6}
-                aria-hidden="true"
-              />
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   );

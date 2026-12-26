@@ -9,6 +9,23 @@
 
 export type Lang = 'en' | 'ar';
 
+export interface MassageText {
+  id: string;
+  tab: string;
+  titleStart: string;
+  titleAccent: string;
+  titleEnd: string;
+  p1: string;
+  p2: string;
+  benefitsTitle: string;
+  benefits: string[];
+  areasTitle: string;
+  areas: string[];
+  techniquesTitle: string;
+  techniques: string[];
+  closing: string;
+}
+
 export interface BenefitText {
   title: string;
   description: string;
@@ -111,7 +128,8 @@ const en = {
     intro: 'Every scalp has its own needs. Choose the session that suits you, or let us guide you after your scalp analysis.',
     book: 'Book this session',
     bookShort: 'Book now',
-    bookingMessage: 'Hello Head Spa by Marwa, I would like to book a',
+    // {session} and {details} are filled in automatically for each card
+    bookingMessage: 'Hello Head Spa by Marwa 🌿\nI would like to ask about the {session} session ({details}).\nCould you please tell me the price and the available appointments?',
     types: {
       detox: 'Scalp cleansing, relaxation & massage',
       hydrating: 'Hair hydration, relaxation & massage',
@@ -119,12 +137,127 @@ const en = {
     } as Record<string, string>,
   },
 
+  massages: {
+    sectionTitleStart: '',
+    sectionAccent: 'Massage',
+    sectionTitleEnd: 'Sessions',
+    intro: 'Choose the massage that suits you from three sessions that bring together manual touch, wooden tools and modern technology.',
+    book: 'Book this massage',
+    // {session} and {details} are filled in automatically for each massage
+    bookingMessage: 'Hello Head Spa by Marwa 🌿\nI would like to ask about the {session} session ({details}).\nCould you please tell me the price and the available appointments?',
+    types: [
+      {
+        id: 'manual',
+        tab: 'Manual Massage',
+        titleStart: '',
+        titleAccent: '',
+        titleEnd: 'Manual Massage',
+        p1: 'A relaxing manual massage is a form of body care based on calm, harmonious hand movements that help relax the muscles, soothe the nerves and reduce feelings of stress and fatigue.',
+        p2: 'The session is performed by hand with massage oils or creams, using flowing, circular movements and gentle, considered pressure on the muscles, for a comfortable experience that helps restore a sense of calm and ease.',
+        benefitsTitle: 'Benefits of Relaxing Manual Massage',
+        benefits: [
+          'Helps reduce stress and mental pressure',
+          'Eases mild muscle tension and fatigue',
+          'Enhances a sense of comfort and relaxation',
+          'Helps improve sleep quality',
+          'Supports physical and mental wellbeing',
+          'Helps temporarily boost circulation',
+        ],
+        areasTitle: 'Areas Covered',
+        areas: [
+          'Back',
+          'Neck & shoulders',
+          'Arms & hands',
+          'Legs & feet',
+        ],
+        techniquesTitle: 'Techniques Used',
+        techniques: [
+          'Long flowing strokes (Effleurage)',
+          'Gentle kneading (Petrissage)',
+          'Circular movements',
+          'Light, progressive hand pressure (Gentle Pressure)',
+        ],
+        closing: '',
+      },
+      {
+        id: 'back',
+        tab: 'Back & Shoulders',
+        titleStart: '',
+        titleAccent: '',
+        titleEnd: 'Back & Shoulder Massage',
+        p1: 'A body-care session that combines manual massage techniques with specially designed wooden massage tools and dedicated massage devices, to help relax the back and shoulder muscles and reduce feelings of tension and muscle fatigue.',
+        p2: 'The session relies on carefully considered movements using wooden tools in different shapes and sizes, with massage techniques suited to the muscles, and can be combined with a dedicated massage device according to each client’s needs.',
+        benefitsTitle: 'Session Benefits',
+        benefits: [
+          'Helps ease muscle tension in the back and shoulders',
+          'Reduces feelings of fatigue and stress',
+          'Enhances relaxation and muscle comfort',
+          'Helps improve your feeling of flexibility and movement',
+          'A varied massage experience combining hand tools and modern techniques',
+        ],
+        areasTitle: 'Target Areas',
+        areas: [
+          'Upper back',
+          'Mid back',
+          'Shoulders',
+          'Muscles around the shoulder blades',
+        ],
+        techniquesTitle: 'Techniques Used',
+        techniques: [
+          'Introductory manual massage',
+          'Wood therapy massage',
+          'A suitable massage device',
+          'Considered circular pressing and gliding movements',
+          'Finishing with gentle, relaxing movements',
+        ],
+        closing: 'This session brings together manual touch, wooden tools and modern technology for a comfortable care experience that helps release fatigue and gives your back and shoulder muscles a chance to relax.',
+      },
+      {
+        id: 'fullbody',
+        tab: 'Full Body',
+        titleStart: '',
+        titleAccent: 'Full Body',
+        titleEnd: 'Massage',
+        p1: 'An advanced body-care session that combines manual massage techniques with specialised wooden massage tools and suitable massage devices, for a complete care experience across different areas of the body.',
+        p2: 'The session uses wooden tools in a variety of shapes and sizes to apply varied, carefully considered massage movements to the muscles, blended with device techniques according to each area and your body’s needs.',
+        benefitsTitle: 'Session Benefits',
+        benefits: [
+          'Helps relax the muscles of the whole body',
+          'Eases fatigue and mild muscle tension',
+          'Enhances a sense of comfort and relaxation',
+          'Helps improve your feeling of flexibility and movement',
+          'Temporarily boosts circulation',
+          'A complete massage experience combining manual techniques and devices',
+        ],
+        areasTitle: 'Target Areas',
+        areas: [
+          'Back & shoulders',
+          'Arms & hands',
+          'Abdomen',
+          'Waist & sides',
+          'Glutes',
+          'Thighs',
+          'Legs & feet',
+        ],
+        techniquesTitle: 'Techniques Used',
+        techniques: [
+          'Introductory manual massage',
+          'Wood therapy massage',
+          'Specialised massage devices',
+          'Gliding and circular kneading movements',
+          'Gentle, progressive massage techniques',
+        ],
+        closing: 'Enjoy an experience that brings together traditional wood-therapy massage and modern technology, in a session designed to give your body a feeling of comfort, relaxation and complete care.',
+      },
+    ] as MassageText[],
+  },
+
   footer: {
     thanks: 'Thank you for stepping into our sanctuary. We look forward to welcoming you for an unhurried ritual of deep scalp restoration and quiet serenity.',
     explore: 'Explore',
     contact: 'Contact Us',
     whatsappButton: 'Book on WhatsApp',
-    whatsappMessage: 'Hello Head Spa by Marwa, I would love to book a ritual.',
+    whatsappMessage: 'Hello Head Spa by Marwa 🌿\nI would like to ask about your sessions, prices and available appointments.',
     rights: 'All rights reserved.',
     tagline: 'Holistic Japanese Head Spa & Scalp Sanctuary',
   },
@@ -229,7 +362,8 @@ const ar: Dictionary = {
     intro: 'لكل فروة رأس احتياجاتها الخاصة. اختاري الجلسة المناسبة لكِ، أو دعينا نرشدك إليها بعد فحص فروة رأسك.',
     book: 'احجزي الجلسة',
     bookShort: 'احجزي',
-    bookingMessage: 'مرحباً Head Spa by Marwa، أود حجز جلسة',
+    // {session} و {details} بيتحطوا تلقائي حسب الكارت
+    bookingMessage: 'مرحباً Head Spa by Marwa 🌿\nحابة أستفسر عن جلسة {session} ({details}).\nممكن أعرف السعر والمواعيد المتاحة؟',
     types: {
       detox: 'تنظيف الفروة والاسترخاء والمساج',
       hydrating: 'ترطيب الشعر والاسترخاء والمساج',
@@ -237,12 +371,127 @@ const ar: Dictionary = {
     },
   },
 
+  massages: {
+    sectionTitleStart: 'جلسات',
+    sectionAccent: 'المساج',
+    sectionTitleEnd: '',
+    intro: 'اختاري نوع المساج المناسب لكِ من بين ثلاث جلسات، تجمع بين اللمسات اليدوية والأدوات الخشبية والتكنولوجيا الحديثة.',
+    book: 'احجزي جلسة المساج',
+    // {session} and {details} are filled in automatically for each massage
+    bookingMessage: 'مرحباً Head Spa by Marwa 🌿\nحابة أستفسر عن جلسة {session} ({details}).\nممكن أعرف السعر والمواعيد المتاحة؟',
+    types: [
+      {
+        id: 'manual',
+        tab: 'مساج يدوي',
+        titleStart: '',
+        titleAccent: '',
+        titleEnd: 'مساج يدوي',
+        p1: 'المساج اليدوي الاسترخائي هو أحد أنواع العناية بالجسم، ويعتمد على مجموعة من الحركات اليدوية الهادئة والمتناسقة التي تساعد على استرخاء العضلات وتهدئة الأعصاب وتقليل الشعور بالتوتر والإجهاد.',
+        p2: 'تُجرى الجلسة باستخدام اليدين مع زيوت أو كريمات مخصصة للمساج، من خلال حركات انسيابية ودائرية وضغط لطيف ومدروس على العضلات، لتوفير تجربة مريحة تساعد على استعادة الشعور بالهدوء والراحة.',
+        benefitsTitle: 'فوائد المساج اليدوي الاسترخائي',
+        benefits: [
+          'المساعدة على تقليل التوتر والضغط النفسي',
+          'تخفيف الشد والإجهاد العضلي البسيط',
+          'تعزيز الشعور بالراحة والاسترخاء',
+          'المساعدة على تحسين جودة النوم',
+          'دعم الإحساس بالراحة الجسدية والنفسية',
+          'المساعدة على تنشيط الدورة الدموية بشكل مؤقت',
+        ],
+        areasTitle: 'المناطق التي يشملها المساج',
+        areas: [
+          'الظهر',
+          'الرقبة والكتفان',
+          'الذراعان واليدان',
+          'الساقان والقدمان',
+        ],
+        techniquesTitle: 'التقنيات المستخدمة',
+        techniques: [
+          'الحركات الانسيابية الطويلة (Effleurage)',
+          'حركات العجن اللطيف (Petrissage)',
+          'الحركات الدائرية (Circular Movements)',
+          'الضغط اليدوي الخفيف والمتدرج (Gentle Pressure)',
+        ],
+        closing: '',
+      },
+      {
+        id: 'back',
+        tab: 'الظهر والكتفين',
+        titleStart: '',
+        titleAccent: '',
+        titleEnd: 'مساج الظهر والكتفين بالأدوات الخشبية والأجهزة',
+        p1: 'هو نوع من جلسات العناية بالجسم، يجمع بين تقنيات التدليك اليدوي واستخدام الأدوات الخشبية المصممة خصيصاً للمساج، بالإضافة إلى أجهزة التدليك المخصصة، بهدف المساعدة على إرخاء عضلات الظهر والكتفين وتقليل الشعور بالتوتر والإجهاد العضلي.',
+        p2: 'تعتمد الجلسة على حركات مدروسة باستخدام أدوات خشبية بأشكال وأحجام مختلفة، مع تقنيات تدليك مناسبة لطبيعة العضلات، ويمكن دمجها مع جهاز مساج مخصص وفقاً لاحتياجات العميلة.',
+        benefitsTitle: 'فوائد الجلسة',
+        benefits: [
+          'المساعدة على تخفيف الشد العضلي في الظهر والكتفين',
+          'تقليل الشعور بالإجهاد والتوتر',
+          'تعزيز الاسترخاء والراحة العضلية',
+          'المساعدة على تحسين الإحساس بالمرونة والحركة',
+          'توفير تجربة تدليك متنوعة تجمع بين الأدوات اليدوية والتقنيات الحديثة',
+        ],
+        areasTitle: 'المناطق المستهدفة',
+        areas: [
+          'منطقة أعلى الظهر',
+          'منتصف الظهر',
+          'الكتفين',
+          'العضلات المحيطة بمنطقة لوح الكتف',
+        ],
+        techniquesTitle: 'التقنيات المستخدمة',
+        techniques: [
+          'التدليك اليدوي التمهيدي',
+          'المساج بالأدوات الخشبية (Wood Therapy)',
+          'استخدام جهاز التدليك المناسب',
+          'حركات الضغط والتمرير الدائرية والمدروسة',
+          'إنهاء الجلسة بحركات استرخائية لطيفة',
+        ],
+        closing: 'تجمع هذه الجلسة بين اللمسات اليدوية والأدوات الخشبية والتكنولوجيا الحديثة لتوفير تجربة عناية مريحة تساعد على التخلص من إحساس الإجهاد ومنح عضلات الظهر والكتفين فرصة للاسترخاء.',
+      },
+      {
+        id: 'fullbody',
+        tab: 'Full Body',
+        titleStart: 'مساج',
+        titleAccent: 'Full Body',
+        titleEnd: 'بالأدوات الخشبية والأجهزة',
+        p1: 'هو نوع متطور من جلسات العناية بالجسم، يجمع بين تقنيات التدليك اليدوي واستخدام الأدوات الخشبية المخصصة للمساج، بالإضافة إلى أجهزة التدليك المناسبة، لتقديم تجربة عناية متكاملة لمختلف مناطق الجسم.',
+        p2: 'تعتمد الجلسة على استخدام أدوات خشبية متعددة الأشكال والأحجام، تساعد على تطبيق حركات تدليك متنوعة ومدروسة على العضلات، مع دمج تقنيات الأجهزة وفقاً لطبيعة المنطقة واحتياجات الجسم.',
+        benefitsTitle: 'فوائد الجلسة',
+        benefits: [
+          'المساعدة على استرخاء عضلات الجسم بالكامل',
+          'تخفيف الشعور بالإجهاد والشد العضلي البسيط',
+          'تعزيز الشعور بالراحة والاسترخاء',
+          'المساعدة على تحسين الإحساس بالمرونة والحركة',
+          'تنشيط الدورة الدموية بشكل مؤقت',
+          'توفير تجربة تدليك متكاملة تجمع بين التقنيات اليدوية والأجهزة',
+        ],
+        areasTitle: 'المناطق المستهدفة',
+        areas: [
+          'الظهر والكتفان',
+          'الذراعان واليدان',
+          'منطقة البطن',
+          'الخصر والجوانب',
+          'الأرداف',
+          'الفخذان',
+          'الساقان والقدمان',
+        ],
+        techniquesTitle: 'التقنيات المستخدمة',
+        techniques: [
+          'التدليك اليدوي التمهيدي',
+          'المساج بالأدوات الخشبية (Wood Therapy)',
+          'استخدام أجهزة التدليك المخصصة',
+          'حركات التمرير والعجن الدائري',
+          'تقنيات التدليك اللطيف والمتدرج',
+        ],
+        closing: 'استمتعي بتجربة تجمع بين التقنيات التقليدية للمساج الخشبي والتكنولوجيا الحديثة، في جلسة مصممة لمنح الجسم إحساساً بالراحة والاسترخاء والعناية الشاملة.',
+      },
+    ],
+  },
+
   footer: {
     thanks: 'شكراً لزيارتك ملاذنا. نتطلع لاستقبالك في جلسة هادئة لاستعادة صحة فروة رأسك وصفائك.',
     explore: 'تصفحي',
     contact: 'تواصلي معنا',
     whatsappButton: 'احجزي عبر واتساب',
-    whatsappMessage: 'مرحباً Head Spa by Marwa، أود حجز جلسة.',
+    whatsappMessage: 'مرحباً Head Spa by Marwa 🌿\nحابة أستفسر عن الجلسات والأسعار والمواعيد المتاحة.',
     rights: 'جميع الحقوق محفوظة.',
     tagline: 'سبا الرأس الياباني والعناية الشاملة بفروة الرأس',
   },

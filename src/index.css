@@ -149,3 +149,18 @@ html[lang="ar"] li {
     transform: none !important;
   }
 }
+
+/* ---------- Full body massage section motion ---------- */
+@keyframes fb-flow { to { stroke-dashoffset: -32; } }
+@keyframes fb-dot { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(50px); opacity: 0; } }
+@keyframes fb-ring { 0% { transform: scale(1); opacity: 0.7; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
+@keyframes fb-zoom { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+.fb-flow-line { animation: fb-flow 1.4s linear infinite; }
+.fb-flow-dot { animation: fb-dot 2.2s ease-in-out infinite; }
+.fb-ring { animation: fb-ring 2.8s ease-out infinite; }
+.fb-cover-zoom { animation: fb-zoom 22s ease-in-out infinite alternate; }
+@keyframes fb-panel { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.fb-panel-in { animation: fb-panel 600ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .fb-flow-line, .fb-flow-dot, .fb-ring, .fb-cover-zoom, .fb-panel-in { animation: none; }
+}

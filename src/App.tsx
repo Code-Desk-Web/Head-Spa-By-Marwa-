@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ServicesJourney } from './components/ServicesJourney';
 import { SessionTypesSection } from './components/SessionTypesSection';
+import { FullBodyMassageSection } from './components/FullBodyMassageSection';
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <AboutSection />
         <ServicesJourney />
         <SessionTypesSection />
+        <FullBodyMassageSection />
       </main>
       <FooterSection />
     </div>
