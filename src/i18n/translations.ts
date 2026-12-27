@@ -259,6 +259,7 @@ const en = {
     whatsappButton: 'Book on WhatsApp',
     whatsappMessage: 'Hello Head Spa by Marwa 🌿\nI would like to ask about your sessions, prices and available appointments.',
     rights: 'All rights reserved.',
+    creditBy: 'Designed & developed by',
     tagline: 'Holistic Japanese Head Spa & Scalp Sanctuary',
   },
 };
@@ -493,6 +494,7 @@ const ar: Dictionary = {
     whatsappButton: 'احجزي عبر واتساب',
     whatsappMessage: 'مرحباً Head Spa by Marwa 🌿\nحابة أستفسر عن الجلسات والأسعار والمواعيد المتاحة.',
     rights: 'جميع الحقوق محفوظة.',
+    creditBy: 'تصميم وتطوير',
     tagline: 'سبا الرأس الياباني والعناية الشاملة بفروة الرأس',
   },
 };

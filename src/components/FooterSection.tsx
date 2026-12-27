@@ -195,6 +195,21 @@ export function FooterSection() {
             {t.footer.tagline}
           </p>
         </div>
+
+        {/* Studio credit */}
+        <p className="mt-6 text-center text-[11px] font-light text-[#D8D2C8]/45">
+          {t.footer.creditBy}{' '}
+          <a
+            href={CONTACT_INFO.studioHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            lang="en"
+            dir="ltr"
+            className="en-sans font-medium tracking-[0.04em] text-[#D8D2C8]/70 underline decoration-[#D4A387]/40 underline-offset-4 transition-colors hover:text-[#E8C5B0] hover:decoration-[#E8C5B0]"
+          >
+            Rebase Studio
+          </a>
+        </p>
       </div>
     </footer>
   );

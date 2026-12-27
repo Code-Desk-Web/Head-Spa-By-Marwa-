@@ -150,10 +150,12 @@ export const MASSAGE_MEDIA = {
 };
 
 export const CONTACT_INFO = {
-  phoneDisplay: '+20 109 105 2656',
-  phoneHref: 'tel:+201091052656',
-  whatsappNumber: '201091052656',
+  phoneDisplay: '+20 100 369 8844',
+  phoneHref: 'tel:+201003698844',
+  whatsappNumber: '201003698844',
   address: 'Tarh El Bahr, El Manakh, Port Said',
+  // Website credit at the very bottom of the footer
+  studioHref: 'https://www.instagram.com/rebasestudio/',
   instagramHref: 'https://www.instagram.com/head_spa_by_marwa/',
   email: 'reservations@headspabymarwa.com',
 };
